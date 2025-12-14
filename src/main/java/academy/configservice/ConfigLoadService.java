@@ -9,11 +9,6 @@ import academy.dto.Config;
 //осущевствляет и чтение и парсинг
 
 public class ConfigLoadService {
-    private Parser parser;
-
-    public ConfigLoadService(Parser parser) {
-        this.parser = parser;
-    }
 
     public Config readJsonConfig(String configPath) {
         JsonReader reader = new JsonReader(configPath);

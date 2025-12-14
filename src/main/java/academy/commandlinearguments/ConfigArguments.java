@@ -2,7 +2,7 @@ package academy.commandlinearguments;
 
 import picocli.CommandLine.Option;
 
-public class Config {
+public class ConfigArguments {
 
     @Option(
         names = {"-w","--width"},

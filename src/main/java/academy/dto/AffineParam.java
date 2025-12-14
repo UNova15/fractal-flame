@@ -1,4 +1,3 @@
 package academy.dto;
 
-public class AffineParam {
-}
+public record AffineParam(double[] params,int[] color) {}

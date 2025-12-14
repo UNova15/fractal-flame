@@ -1,40 +1,22 @@
 package academy;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.ObjectReader;
-import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
-import java.io.File;
-import java.io.IOException;
-import java.io.UncheckedIOException;
+import academy.commandlinearguments.CommandLineArgs;
+import academy.configservice.ConfigLoadService;
+import academy.dto.Config;
+import academy.dto.Picture;
+import academy.validators.ArgumentsValidator;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
-import picocli.CommandLine.Option;
-import picocli.CommandLine.Parameters;
+import picocli.CommandLine.Mixin;
 
-@Command(name = "Application Example", version = "Example 1.0", mixinStandardHelpOptions = true)
+@Command(name = "Fractal flame application", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(Application.class);
-    private static final ObjectReader YAML_READER =
-            new ObjectMapper(new YAMLFactory()).findAndRegisterModules().reader();
 
-    @Option(
-            names = {"-s", "--font-size"},
-            description = "Font size",
-            defaultValue = "12")
-    int fontSize;
-
-    @Parameters(
-            paramLabel = "<word>",
-            defaultValue = "Hello, picocli",
-            description = "Words to be translated into ASCII art.")
-    private String[] words;
-
-    @Option(
-            names = {"-c", "--config"},
-            description = "Path to JSON config file")
-    private File configPath;
+    @Mixin
+    CommandLineArgs arguments;
 
     public static void main(String[] args) {
         int exitCode = new CommandLine(new Application()).execute(args);
@@ -43,21 +25,29 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        var config = loadConfig();
-        LOGGER.atInfo().addKeyValue("config", config).log("Config content");
+        Config config;
+        ConfigLoadService loadService = new ConfigLoadService();
 
-        // ... logic
-    }
+        if (arguments.configIsPresent() && ArgumentsValidator.isValidConfig(arguments.getConfig())) {
+            config = loadService.readCliConfig(arguments.getConfig());
 
-    private AppConfig loadConfig() {
-        // fill with cli options
-        if (configPath == null) return new AppConfig(fontSize, words);
+        } else if (arguments.configPathIsPresent() && ArgumentsValidator.isValidConfigPath(arguments.getConfigPath())) {
+            config = loadService.readJsonConfig(arguments.getConfigPath());
 
-        // use config file if provided
-        try {
-            return YAML_READER.readValue(configPath, AppConfig.class);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
+        } else {
+            throw new IllegalArgumentException("Некорректные  аргументы командной строки");
         }
+
+        FractalGenerator generator = new FractalGenerator(config,new Picture(config.height(),config.width()));
+        Picture picture= generator.generate();
+
+        System.out.println(picture);
+
+        ColorHandler handler = new ColorHandler();
+        handler.handle(picture);
+
+        Saver saver = new Saver();
+        saver.save("XD.png",picture, config.width(), config.height());
+
     }
 }

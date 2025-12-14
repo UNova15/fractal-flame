@@ -1,23 +1,23 @@
-package academy;
+package academy.configservice.jsonconfig;
 
+import academy.configservice.Parser;
 import academy.dto.Config;
-import academy.parsers.ConfigParser;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
-public class JsonConfigParser {
-    private Path configPath;
+public class JsonConfigParser implements Parser {
+    private String jsonConfig;
 
-    public JsonConfigParser(Path path){
-        this.configPath = path;
+    public JsonConfigParser(String jsonConfig) {
+        this.jsonConfig = jsonConfig;
     }
 
-    public Config read(){
-        try{
-            String jsonConfig = Files.readString(configPath);
-            return ConfigParser.parseJsonConfig(jsonConfig);
-        }catch(IOException exception){
+    public Config parse() {
+        try {
+            ObjectMapper mapper = new ObjectMapper();
+            return mapper.readValue(jsonConfig, Config.class);
+        } catch (JsonProcessingException exception) {
+            //логирование
             throw new IllegalArgumentException();
         }
     }

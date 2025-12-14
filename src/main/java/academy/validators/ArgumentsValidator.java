@@ -1,7 +1,6 @@
-package academy;
+package academy.validators;
 
 import academy.commandlinearguments.ConfigArguments;
-import academy.dto.Functions;
 import academy.parsers.AffineParser;
 import academy.parsers.FunctionParser;
 import academy.parsers.PathParser;
