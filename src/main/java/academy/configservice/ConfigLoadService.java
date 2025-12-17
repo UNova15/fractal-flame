@@ -6,8 +6,6 @@ import academy.configservice.jsonconfig.JsonConfigParser;
 import academy.configservice.jsonconfig.JsonReader;
 import academy.dto.Config;
 
-//осущевствляет и чтение и парсинг
-
 public class ConfigLoadService {
 
     public Config readJsonConfig(String configPath) {

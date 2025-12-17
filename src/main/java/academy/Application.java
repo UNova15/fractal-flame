@@ -38,16 +38,14 @@ public class Application implements Runnable {
             throw new IllegalArgumentException("Некорректные  аргументы командной строки");
         }
 
-        FractalGenerator generator = new FractalGenerator(config,new Picture(config.height(),config.width()));
+        FractalFlameGenerator generator = new FractalFlameGenerator(config,new Picture(config.height(),config.width()),new FunctionSelector(config.seed()));
         Picture picture= generator.generate();
-
-        System.out.println(picture);
 
         ColorHandler handler = new ColorHandler();
         handler.handle(picture);
 
         Saver saver = new Saver();
-        saver.save("XD.png",picture, config.width(), config.height());
+        saver.save("XDDD.png",picture, config.width(), config.height());
 
     }
 }

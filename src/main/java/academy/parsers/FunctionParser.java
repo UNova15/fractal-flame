@@ -1,7 +1,9 @@
 package academy.parsers;
 
-import academy.dto.Functions;
-import java.util.ArrayList;
+import academy.NonLinearFunctionTypes;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
 
 public class FunctionParser {
     private static final String FUNCTIONS_SEPARATOR = ",";
@@ -9,15 +11,19 @@ public class FunctionParser {
     private static final int FUNCTION_NAME_INDEX = 0;
     private static final int FUNCTION_WEIGHT_INDEX = 1;
 
-    public static ArrayList<Functions> parseFunctions(String functions) {
-        ArrayList<Functions> validFunctions = new ArrayList<>();
+    public static Map<NonLinearFunctionTypes, Double> parseFunctions(String functions) {
+        Map<NonLinearFunctionTypes, Double> validFunctions = new HashMap<>();
 
         try {
             for (String function : functions.split(FUNCTIONS_SEPARATOR)) {
                 String[] splitFunction = function.split(SEPARATOR_FUNCTION_NAME_AND_WEIGHT);
-                Functions parsedFunction = parseFunctionWithSplittingFunction(splitFunction);
 
-                validFunctions.add(parsedFunction);
+                Optional<NonLinearFunctionTypes> functionType = parseType(splitFunction[FUNCTION_NAME_INDEX]);
+                Optional<Double> functionWeight = parseWeight(splitFunction[FUNCTION_WEIGHT_INDEX]);
+
+                if (functionType.isPresent() && functionWeight.isPresent()) {
+                    validFunctions.put(functionType.get(), functionWeight.get());
+                }
             }
 
             return validFunctions;
@@ -27,12 +33,25 @@ public class FunctionParser {
         }
     }
 
-    private static Functions parseFunctionWithSplittingFunction(String[] splitFunction) {
-        Functions function = Functions.valueOf(splitFunction[FUNCTION_NAME_INDEX].toUpperCase());
-        double weight = Double.parseDouble(splitFunction[FUNCTION_WEIGHT_INDEX]);
-        function.setWeight(weight);
-
-        return function;
+    private static Optional<NonLinearFunctionTypes> parseType(String name) {
+        try {
+            NonLinearFunctionTypes functionType = NonLinearFunctionTypes.valueOf(name.toUpperCase());
+            return Optional.of(functionType);
+        } catch (IllegalArgumentException exception) {
+            //логирование
+            return Optional.empty();
+        }
     }
+
+    private static Optional<Double> parseWeight(String weight) {
+        try {
+            double parsedWeight = Double.parseDouble(weight);
+            return Optional.of(parsedWeight);
+        } catch (IllegalArgumentException exception) {
+            //логирование
+            return Optional.empty();
+        }
+    }
+
 
 }

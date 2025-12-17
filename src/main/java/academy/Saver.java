@@ -5,7 +5,6 @@ import academy.dto.Pixel;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
-import java.nio.file.Path;
 
 //почему именно так сохраняется rgb
 public class Saver {
