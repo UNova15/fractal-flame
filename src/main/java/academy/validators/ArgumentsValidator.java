@@ -1,8 +1,9 @@
+/*
 package academy.validators;
 
 import academy.commandlinearguments.ConfigArguments;
-import academy.parsers.AffineParser;
-import academy.parsers.FunctionParser;
+import academy.parsers.functionparsers.AffineFunctionCreator;
+import academy.parsers.functionparsers.NonLinearFunctionParser;
 import academy.parsers.PathParser;
 import java.io.File;
 import java.nio.file.Path;
@@ -39,12 +40,12 @@ public class ArgumentsValidator {
     }
 
     private static boolean isValidFunctions(String functions) {
-        return !FunctionParser.parseFunctions(functions).isEmpty();
+        return !NonLinearFunctionParser.parseFunctions(functions).isEmpty();
     }
 
     private static boolean isValidAffineParams(String affineParams) {
         try {
-            AffineParser.parseAffineParam(affineParams);
+            AffineFunctionCreator.parseAffineParam(affineParams);
             return true;
         } catch (NumberFormatException exception) {
             throw new IllegalArgumentException();
@@ -72,3 +73,4 @@ public class ArgumentsValidator {
         return countOfThreads >= 1;
     }
 }
+*/

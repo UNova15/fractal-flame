@@ -1,24 +1,28 @@
 package academy.configservice;
 
-import academy.commandlinearguments.ConfigArguments;
-import academy.configservice.cliservice.CliConfigParser;
-import academy.configservice.jsonconfig.JsonConfigParser;
-import academy.configservice.jsonconfig.JsonReader;
+import academy.commandlinearguments.CommandLineArgs;
 import academy.dto.Config;
 
 public class ConfigLoadService {
+    private final CommandLineArgs arguments;
+    private final ConfigLoader loadService;
 
-    public Config readJsonConfig(String configPath) {
-        JsonReader reader = new JsonReader(configPath);
-        String jsonConfig = reader.read();
-        JsonConfigParser parser = new JsonConfigParser(jsonConfig);
-
-        return parser.parse();
+    public ConfigLoadService(CommandLineArgs arguments, ConfigLoader loadService){
+        this.arguments = arguments;
+        this.loadService = loadService;
     }
 
-    public Config readCliConfig(ConfigArguments arguments) {
-        CliConfigParser parser = new CliConfigParser(arguments);
-        return parser.parse();
+    public Config load(){
+        if (arguments.configIsPresent()) {
+            return loadService.readCliConfig(arguments.getConfig());
+
+        } else if (arguments.configPathIsPresent()) {
+            return loadService.readJsonConfig(arguments.getConfigPath());
+
+        } else {
+            //Логирование
+            throw new IllegalArgumentException("Некорректные  аргументы командной строки");
+        }
     }
 
 }

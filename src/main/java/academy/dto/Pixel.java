@@ -1,21 +1,20 @@
 package academy.dto;
 
 public class Pixel {
+    private int[] color;
     private int x;
     private int y;
-    private int countOfHits;
-    private double transparency;
-    private final int[] color;
+    private int transparency;
 
     public Pixel(int x, int y, int[] color) {
         this.x = x;
         this.y = y;
-        this.countOfHits = 0;
+        this.transparency = 0;
         this.color = color;
     }
 
     public void addHits() {
-        countOfHits++;
+        transparency++;
     }
 
     public void setX(int x) {
@@ -26,18 +25,12 @@ public class Pixel {
         this.y = y;
     }
 
-    public void setTransparency(double transparency){
-        this.transparency = transparency;
+    public void setColor(int[] color) {
+        this.color = color;
     }
 
-    public int getCountOfHits(){
-        return countOfHits;
-    }
-
-    public void addColor(int[] color) {
-        this.color[0] = (this.color[0] + color[0]) / 2;
-        this.color[1] = (this.color[1] + color[1]) / 2;
-        this.color[2] = (this.color[2] + color[2]) / 2;
+    public int getTransparency() {
+        return transparency;
     }
 
     public int[] getColor() {
@@ -54,6 +47,6 @@ public class Pixel {
 
     @Override
     public String toString() {
-        return x + "\t" + y + "\t" + countOfHits;
+        return x + "\t" + y + "\t" + transparency;
     }
 }

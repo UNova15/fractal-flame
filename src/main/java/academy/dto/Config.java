@@ -1,9 +1,10 @@
 package academy.dto;
 
-import academy.FractalFunction;
+import academy.functions.AffineFunction;
+import academy.functions.nonlinearfunctions.AbstractFunction;
 import java.nio.file.Path;
 import java.util.List;
 
 public record Config(int height, int width, long seed, int iterationsCount, int countOfThreads, Path outputPat,
-                     List<FractalFunction> functions) {
+                     List<AffineFunction> affineFunctions, List<AbstractFunction> nonLinearFunctions) {
 }

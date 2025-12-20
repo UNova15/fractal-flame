@@ -1,15 +1,26 @@
 package academy;
 
 import academy.commandlinearguments.CommandLineArgs;
+import academy.configservice.ConfigLoader;
 import academy.configservice.ConfigLoadService;
 import academy.dto.Config;
-import academy.dto.Picture;
-import academy.validators.ArgumentsValidator;
+import academy.dto.Image;
+import academy.fractalgenerator.FractalFlameGenerator;
+import academy.fractalgenerator.postprocessing.ColorHandler;
+import academy.fractalgenerator.utils.FractalComponentSelector;
+import academy.fractalgenerator.utils.ProbabilityNormalizer;
+import academy.saver.Saver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
+
+//TODO починить валидацию
+//TODO добавить многопоточность
+//TODO сделать чтение из JSON
+//TODO проверка требований тз, проверка кода, рефакто
+//TODO тесты
 
 @Command(name = "Fractal flame application", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Runnable {
@@ -25,27 +36,24 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
-        Config config;
-        ConfigLoadService loadService = new ConfigLoadService();
+        ConfigLoadService loadService = new ConfigLoadService(arguments, new ConfigLoader());
+        Config config = loadService.load();
 
-        if (arguments.configIsPresent() && ArgumentsValidator.isValidConfig(arguments.getConfig())) {
-            config = loadService.readCliConfig(arguments.getConfig());
+        ProbabilityNormalizer.normalizationProbabilities(config.nonLinearFunctions());
 
-        } else if (arguments.configPathIsPresent() && ArgumentsValidator.isValidConfigPath(arguments.getConfigPath())) {
-            config = loadService.readJsonConfig(arguments.getConfigPath());
+        FractalFlameGenerator generator = new FractalFlameGenerator(config,
+            new Image(config.height(), config.width()),
+            new FractalComponentSelector(config.seed()),
+            new Palette()
+        );
 
-        } else {
-            throw new IllegalArgumentException("Некорректные  аргументы командной строки");
-        }
-
-        FractalFlameGenerator generator = new FractalFlameGenerator(config,new Picture(config.height(),config.width()),new FunctionSelector(config.seed()));
-        Picture picture= generator.generate();
+        Image picture = generator.generate();
 
         ColorHandler handler = new ColorHandler();
         handler.handle(picture);
 
         Saver saver = new Saver();
-        saver.save("XDDD.png",picture, config.width(), config.height());
+        saver.save("XDDD.png", picture, config.width(), config.height());
 
     }
 }
