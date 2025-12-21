@@ -14,9 +14,9 @@ public class Saver {
         for (int x = 0; x < width; x++) {
             for (int y = 0; y < height; y++) {
                 Pixel pixel = picture.getPixel(x, y);
-                int r = colorLimitation(pixel.getColor()[0]);
-                int g = colorLimitation(pixel.getColor()[1]);
-                int b = colorLimitation(pixel.getColor()[2]);
+                int r = colorLimitation(pixel.getColor(0));
+                int g = colorLimitation(pixel.getColor(1));
+                int b = colorLimitation(pixel.getColor(2));
 
                 int rgb = (r << 16) | (g << 8) | b;
                 image.setRGB(x, y, rgb);

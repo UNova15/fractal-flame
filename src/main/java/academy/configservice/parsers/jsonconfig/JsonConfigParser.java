@@ -1,7 +1,7 @@
 package academy.configservice.parsers.jsonconfig;
 
 import academy.configservice.parsers.ConfigParser;
-import academy.dto.Config;
+import academy.dto.AppConfig;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -12,10 +12,10 @@ public class JsonConfigParser implements ConfigParser {
         this.jsonConfig = jsonConfig;
     }
 
-    public Config parse() {
+    public AppConfig parse() {
         try {
             ObjectMapper mapper = new ObjectMapper();
-            return mapper.readValue(jsonConfig, Config.class);
+            return mapper.readValue(jsonConfig, AppConfig.class);
         } catch (JsonProcessingException exception) {
             //логирование
             throw new IllegalArgumentException();

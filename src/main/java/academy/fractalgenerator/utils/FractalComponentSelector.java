@@ -3,15 +3,13 @@ package academy.fractalgenerator.utils;
 import academy.functions.AffineFunction;
 import academy.functions.nonlinearfunctions.AbstractFunction;
 import java.util.List;
-import java.util.Random;
+import java.util.SplittableRandom;
 
 public class FractalComponentSelector {
-    private final int LOWER_VALUE = -1;
-    private final int UPPER_VALUE = 1;
-    private final Random randomGenerator;
+    private final SplittableRandom randomGenerator;
 
-    public FractalComponentSelector(long seed) {
-        this.randomGenerator = new Random(seed);
+    public FractalComponentSelector(SplittableRandom random) {
+        this.randomGenerator = random;
     }
 
     public AffineFunction selectAffineFunction(List<AffineFunction> affineFunctions) {
@@ -34,14 +32,11 @@ public class FractalComponentSelector {
         return abstractFunctions.getLast();
     }
 
-    public double[] selectStartCoordinates() {
-        double currentX = randomGenerator.nextDouble(LOWER_VALUE, UPPER_VALUE);
-        double currentY = randomGenerator.nextDouble(LOWER_VALUE, UPPER_VALUE);
-
-        return new double[]{currentX, currentY};
+    public double selectStartCoordinates() {
+        return randomGenerator.nextDouble(-1, 1);
     }
 
-    public double selectStartColor(){
-        return randomGenerator.nextDouble(0,1);
+    public double selectStartColor() {
+        return randomGenerator.nextDouble(0, 1);
     }
 }

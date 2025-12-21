@@ -1,7 +1,7 @@
 package academy.configservice;
 
 import academy.commandlinearguments.CommandLineArgs;
-import academy.dto.Config;
+import academy.dto.AppConfig;
 
 public class ConfigLoadService {
     private final CommandLineArgs arguments;
@@ -12,7 +12,7 @@ public class ConfigLoadService {
         this.loadService = loadService;
     }
 
-    public Config load(){
+    public AppConfig load(){
         if (arguments.configIsPresent()) {
             return loadService.readCliConfig(arguments.getConfig());
 

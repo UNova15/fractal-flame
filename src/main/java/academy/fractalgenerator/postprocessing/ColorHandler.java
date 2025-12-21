@@ -28,16 +28,17 @@ public class ColorHandler {
     }
 
     private void handlePixel(Pixel pixel, double maxColor) {
-        double alpha = pixel.getTransparency();
+        int alpha = pixel.getTransparency();
 
         if (alpha > 0) {
             double scale = log(alpha) / alpha;
+            int countOfColors = pixel.getCountOfColors();
 
-            int[] color = pixel.getColor();
-            double[] newColor = new double[color.length];
+            double[] newColor = new double[countOfColors];
 
-            for (int i = 0; i < color.length; i++) {
-                double scaled = scale * color[i];
+            for (int i = 0; i < countOfColors; i++) {
+                int channelColor = pixel.getColor(i);
+                double scaled = scale * channelColor;
                 newColor[i] = scaled / maxColor;
             }
 
@@ -61,10 +62,9 @@ public class ColorHandler {
 
                 if (alpha > 0) {
                     double scale = log(alpha) / alpha;
-                    int[] color = pixel.getColor();
 
-                    for (int channel : color) {
-                        double scaled = channel * scale;
+                    for (int i = 0; i < pixel.getCountOfColors(); i++) {
+                        double scaled = pixel.getColor(i) * scale;
 
                         if (scaled > maxColor) {
                             maxColor = scaled;

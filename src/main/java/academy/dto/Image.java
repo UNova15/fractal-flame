@@ -13,7 +13,7 @@ public class Image {
     private void initializationPixels(Pixel[][] pixels) {
         for (int i = 0; i < pixels[0].length; i++) {
             for (int j = 0; j < pixels.length; j++) {
-                pixels[j][i] = new Pixel(i, j, new int[]{0, 0, 0});
+                pixels[j][i] = new Pixel(i, j);
             }
         }
     }

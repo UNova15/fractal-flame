@@ -3,7 +3,7 @@ package academy.configservice.parsers.cliconfig;
 import academy.argumentsparsers.AffineFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
 import academy.configservice.parsers.ConfigParser;
-import academy.dto.Config;
+import academy.dto.AppConfig;
 import academy.argumentsparsers.PathParser;
 
 
@@ -20,9 +20,9 @@ public class CliConfigParser implements ConfigParser {
         this.nonLinearCreator = nonLinearCreator;
     }
 
-    public Config parse() {
+    public AppConfig parse() {
 
-        return new Config(
+        return new AppConfig(
             arguments.getHeight(),
             arguments.getWidth(),
             arguments.getSeed(),

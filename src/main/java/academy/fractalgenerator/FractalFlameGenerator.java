@@ -1,9 +1,9 @@
 package academy.fractalgenerator;
 
 import academy.Palette;
+import academy.dto.FractalGeneratorConfig;
 import academy.fractalgenerator.utils.FractalComponentSelector;
 import academy.functions.AffineFunction;
-import academy.dto.Config;
 import academy.dto.Image;
 import academy.dto.Pixel;
 import academy.functions.nonlinearfunctions.AbstractFunction;
@@ -11,7 +11,8 @@ import academy.functions.nonlinearfunctions.NonLinearFunction;
 import java.util.List;
 import java.util.Map;
 
-public class FractalFlameGenerator {
+public class FractalFlameGenerator implements Runnable {
+
     private static final double BOUNDARY = 1.0;
     private static final int NUMBER_OF_WARM_UP_ITERATIONS = 100;
 
@@ -21,30 +22,33 @@ public class FractalFlameGenerator {
     private final List<AbstractFunction> nonLinearFunctions;
     private final List<AffineFunction> affineFunctions;
 
-    private final int width;
     private final int height;
+    private final double scaleX;
+    private final double scaleY;
 
     private final int iterationsCount;
 
-    public FractalFlameGenerator(Config config, Image picture, FractalComponentSelector selector, Palette palette) {
-        this.picture = picture;
-        this.selector = selector;
-        this.iterationsCount = config.iterationsCount();
+    public FractalFlameGenerator(FractalGeneratorConfig config) {
+        this.picture = config.picture();
+        this.selector = config.selector();
+        this.palette = config.palette();
 
         this.nonLinearFunctions = config.nonLinearFunctions();
         this.affineFunctions = config.affineFunctions();
 
-        this.width = config.width();
         this.height = config.height();
+        this.iterationsCount = config.iterationsCount();
 
-        this.palette = palette;
+        this.scaleX = config.width() / 2.0 * BOUNDARY;
+        this.scaleY = config.height() / 2.0 * BOUNDARY;
     }
 
-    public Image generate() {
+    @Override
+    public void run() {
 
-        double[] startCoordinates = selector.selectStartCoordinates();
-        double currentX = startCoordinates[0];
-        double currentY = startCoordinates[1];
+        double currentX = selector.selectStartCoordinates();
+        double currentY = selector.selectStartCoordinates();
+
         double currentColor = selector.selectStartColor();
 
         for (int i = -NUMBER_OF_WARM_UP_ITERATIONS; i < iterationsCount; i++) {
@@ -57,7 +61,6 @@ public class FractalFlameGenerator {
             currentColor = (affineColor + currentColor) / 2;
 
             Double[] newCoordinates = applyCoordinatesFunction(currentX, currentY, affineFunction, nonLinearFunction);
-
             currentX = newCoordinates[0];
             currentY = newCoordinates[1];
 
@@ -68,35 +71,26 @@ public class FractalFlameGenerator {
                 int pixelY = pixels[1];
 
                 Pixel pixel = picture.getPixel(pixelX, pixelY);
-
                 int[] rgbColor = palette.parseColorToRgb(currentColor);
-
-                recalculatingColor(rgbColor, pixel);
+                accumulationColor(rgbColor, pixel);
                 pixel.addHits();
+
             }
         }
-        return picture;
     }
 
     private boolean isInBorders(double x, double y) {
         return x < BOUNDARY && x > -BOUNDARY && y < BOUNDARY && y > -BOUNDARY;
     }
 
-    private void recalculatingColor(int[] rgbColor, Pixel currentPixel) {
-        int[] currentColor = currentPixel.getColor();
-
-        currentColor[0] = currentColor[0] + rgbColor[0];
-        currentColor[1] = currentColor[1] + rgbColor[1];
-        currentColor[2] = currentColor[2] + rgbColor[2];
+    private void accumulationColor(int[] rgbColor, Pixel currentPixel) {
+        currentPixel.addColor(rgbColor);
     }
 
 
     private int[] convertingCoordinatesToPixelCoordinate(double x, double y) {
-        double scale_x = width / 2.0 * BOUNDARY;
-        double scale_y = height / 2.0 * BOUNDARY;
-
-        int pixelX = (int) ((x + BOUNDARY) * scale_x);
-        int pixelY = height - 1 - (int) ((y + BOUNDARY) * scale_y);
+        int pixelX = (int) ((x + BOUNDARY) * scaleX);
+        int pixelY = height - 1 - (int) ((y + BOUNDARY) * scaleY);
 
         return new int[]{pixelX, pixelY};
     }

@@ -1,0 +1,34 @@
+package academy;
+
+import academy.dto.AppConfig;
+import academy.dto.FractalGeneratorConfig;
+import academy.dto.Image;
+import academy.fractalgenerator.FractalFlameGenerator;
+import academy.fractalgenerator.utils.FractalComponentSelector;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.SplittableRandom;
+
+public class FractalGeneratorFactory {
+    public static List<FractalFlameGenerator> createFromConfig(AppConfig appConfig, Image image) {
+        ArrayList<FractalFlameGenerator> generators = new ArrayList<>();
+        SplittableRandom random = new SplittableRandom(appConfig.seed());
+
+        for (int i = 0; i < appConfig.countOfThreads(); i++) {
+            FractalGeneratorConfig generatorConfig = createConfig(appConfig, image, random.split());
+            FractalFlameGenerator generator = new FractalFlameGenerator(generatorConfig);
+            generators.add(generator);
+        }
+        return generators;
+    }
+
+    private static FractalGeneratorConfig createConfig(AppConfig appConfig, Image image, SplittableRandom random) {
+        int countOfIterationsInThreads = appConfig.iterationsCount() / appConfig.countOfThreads();
+        FractalComponentSelector selector = new FractalComponentSelector(random);
+        Palette palette = new Palette();
+
+        return new FractalGeneratorConfig(image, selector, palette, appConfig.affineFunctions(),
+            appConfig.nonLinearFunctions(), countOfIterationsInThreads, appConfig.width(),
+            appConfig.height());
+    }
+}
