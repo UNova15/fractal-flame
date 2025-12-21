@@ -1,21 +1,23 @@
-/*
 package academy.validators;
 
+import academy.argumentsparsers.AffineFunctionParser;
+import academy.argumentsparsers.NonLinearFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
-import academy.parsers.functionparsers.AffineFunctionCreator;
-import academy.parsers.functionparsers.NonLinearFunctionParser;
-import academy.parsers.PathParser;
 import java.io.File;
 import java.nio.file.Path;
-import java.util.Optional;
 
 public class ArgumentsValidator {
+    private final static NonLinearFunctionParser nonLinearParser = new NonLinearFunctionParser();
+    private final static AffineFunctionParser affineParser = new AffineFunctionParser();
     private final static int MIN_COUNT_ITERATIONS = 100;
     private final static int MIN_WIDTH = 120;
     private final static int MIN_HEIGHT = 120;
 
 
-    public static boolean isValidConfig(ConfigArguments config) {
+    public static boolean isValidArguments(ConfigArguments config) {
+        if (config == null)
+            return false;
+
         return isValidFunctions(config.getFunctions())
             && isValidAffineParams(config.getAffineParams())
             && isValidCountOfThreads(config.getCountOfThreads())
@@ -26,51 +28,83 @@ public class ArgumentsValidator {
     }
 
     public static boolean isValidConfigPath(String configPath) {
+        if (configPath == null)
+            return false;
+
         if (!configPath.endsWith(".json")) {
             return false;
         }
-        Optional<Path> path = PathParser.parsePath(configPath);
 
-        if (path.isEmpty()) {
+        try {
+            Path path = Path.of(configPath);
+            File config = new File(configPath);
+        } catch (IllegalArgumentException exception) {
+            //логирование
             return false;
         }
-        File config = new File(configPath);
 
-        return config.exists();
+        return true;
     }
 
     private static boolean isValidFunctions(String functions) {
-        return !NonLinearFunctionParser.parseFunctions(functions).isEmpty();
+        try {
+            nonLinearParser.parseFunction(functions);
+            return true;
+        } catch (IllegalArgumentException exception) {
+            //логирование
+            return false;
+        }
     }
 
     private static boolean isValidAffineParams(String affineParams) {
         try {
-            AffineFunctionCreator.parseAffineParam(affineParams);
+            affineParser.parseFunction(affineParams);
             return true;
-        } catch (NumberFormatException exception) {
-            throw new IllegalArgumentException();
+        } catch (IllegalArgumentException exception) {
+            //логирование
+            return false;
         }
     }
 
     private static boolean isValidOutputPath(String outputPath) {
-        Optional<Path> path = PathParser.parsePath(outputPath);
-        return path.isPresent();
+        try {
+            Path path = Path.of(outputPath);
+            return true;
+        } catch (IllegalArgumentException exception) {
+            //логирование
+            return false;
+        }
     }
 
     private static boolean isValidWidth(int width) {
-        return width > MIN_WIDTH;
+        if (width < MIN_WIDTH) {
+            //логирование
+            return false;
+        }
+        return true;
     }
 
     private static boolean isValidHeight(int height) {
-        return height > MIN_HEIGHT;
+        if (height < MIN_HEIGHT) {
+            //логирование
+            return false;
+        }
+        return true;
     }
 
     private static boolean isValidIterationCount(int iterationsCount) {
-        return iterationsCount > MIN_COUNT_ITERATIONS;
+        if (iterationsCount < MIN_COUNT_ITERATIONS) {
+            //логирование
+            return false;
+        }
+        return true;
     }
 
     private static boolean isValidCountOfThreads(int countOfThreads) {
-        return countOfThreads >= 1;
+        if (countOfThreads < 1) {
+            //логирование
+            return false;
+        }
+        return true;
     }
 }
-*/

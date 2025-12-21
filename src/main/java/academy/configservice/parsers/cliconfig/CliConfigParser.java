@@ -4,7 +4,7 @@ import academy.argumentsparsers.AffineFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
 import academy.configservice.parsers.ConfigParser;
 import academy.dto.AppConfig;
-import academy.argumentsparsers.PathParser;
+import java.nio.file.Path;
 
 
 public class CliConfigParser implements ConfigParser {
@@ -28,8 +28,8 @@ public class CliConfigParser implements ConfigParser {
             arguments.getSeed(),
             arguments.getIterationCount(),
             arguments.getCountOfThreads(),
-            PathParser.parsePath(arguments.getOutputPath()).orElseThrow(),
-            affineParser.parseAffineParam(arguments.getAffineParams()),
+            Path.of(arguments.getOutputPath()),
+            affineParser.parseFunction(arguments.getAffineParams()),
             nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions())
         );
     }

@@ -1,4 +1,4 @@
-package academy;
+package academy.fractalgenerator.utils;
 
 public class Palette {
     public int[] parseColorToRgb(double c) {

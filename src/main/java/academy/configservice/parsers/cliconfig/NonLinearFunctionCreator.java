@@ -15,7 +15,7 @@ public class NonLinearFunctionCreator {
     }
 
     public List<AbstractFunction> createNonLinearFunctionList(String functions) {
-        Map<NonLinearFunctionTypes, Double> parsedFunctions = parser.parseNonLinearFunction(functions);
+        Map<NonLinearFunctionTypes, Double> parsedFunctions = parser.parseFunction(functions);
         List<AbstractFunction> createdFunctions = new ArrayList<>();
 
         for (Map.Entry<NonLinearFunctionTypes, Double> function : parsedFunctions.entrySet()) {

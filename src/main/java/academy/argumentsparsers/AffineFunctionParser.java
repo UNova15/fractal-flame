@@ -12,7 +12,7 @@ public class AffineFunctionParser {
     private static final String AFFINE_PARAMS_SEPARATOR = ",";
     private static final int COUNT_OF_AFFINE_PARAMS = 6;
 
-    public ArrayList<AffineFunction> parseAffineParam(String affineParam) throws NumberFormatException {
+    public ArrayList<AffineFunction> parseFunction(String affineParam) throws IllegalArgumentException {
         ArrayList<AffineFunction> parsedParams = new ArrayList<>();
 
         for (String currentParams : affineParam.split(PARAMS_SEPARATOR)) {

@@ -1,6 +1,6 @@
 package academy.fractalgenerator;
 
-import academy.Palette;
+import academy.fractalgenerator.utils.Palette;
 import academy.dto.FractalGeneratorConfig;
 import academy.fractalgenerator.utils.FractalComponentSelector;
 import academy.functions.AffineFunction;

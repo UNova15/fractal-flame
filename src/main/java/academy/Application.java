@@ -5,19 +5,19 @@ import academy.configservice.ConfigLoader;
 import academy.configservice.ConfigLoadService;
 import academy.dto.AppConfig;
 import academy.dto.Image;
+import academy.fractalgenerator.FractalGeneratorService;
 import academy.fractalgenerator.postprocessing.ColorHandler;
 import academy.fractalgenerator.utils.ProbabilityNormalizer;
-import academy.saver.Saver;
+import academy.saver.LocalSaver;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 
-//TODO добавить многопоточность
-//TODO починить валидацию
+//TODO добавить логгирование
 //TODO сделать чтение из JSON
-//TODO проверка требований тз, проверка кода, рефакто
+//TODO проверка требований тз, проверка кода, рефактор
 //TODO тесты
 
 @Command(name = "Fractal flame application", version = "1.0", mixinStandardHelpOptions = true)
@@ -34,6 +34,7 @@ public class Application implements Runnable {
 
     @Override
     public void run() {
+
         ConfigLoadService loadService = new ConfigLoadService(arguments, new ConfigLoader());
         AppConfig config = loadService.load();
 
@@ -46,8 +47,7 @@ public class Application implements Runnable {
         ColorHandler handler = new ColorHandler();
         handler.handle(picture);
 
-        Saver saver = new Saver();
-        saver.save("Test.png", picture, config.width(), config.height());
-
+        LocalSaver saver = new LocalSaver();
+        saver.save("Test.png", picture);
     }
 }

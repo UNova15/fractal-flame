@@ -1,8 +1,7 @@
-package academy;
+package academy.fractalgenerator;
 
 import academy.dto.AppConfig;
 import academy.dto.Image;
-import academy.fractalgenerator.FractalFlameGenerator;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
