@@ -2,12 +2,15 @@ package academy.fractalgenerator;
 
 import academy.dto.AppConfig;
 import academy.dto.Image;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class FractalGeneratorService {
+    private static final Logger LOGGER = LoggerFactory.getLogger(FractalGeneratorService.class);
 
     public Image generate(AppConfig config) {
         Image image = new Image(config.height(), config.width());
@@ -22,7 +25,7 @@ public class FractalGeneratorService {
                         try {
                             generator.run();
                         } catch (Exception exception) {
-                            //логгирование
+                            LOGGER.error("Ошибка работы потока");
                         } finally {
                             latch.countDown();
                         }
@@ -33,7 +36,7 @@ public class FractalGeneratorService {
             try {
                 latch.await();
             } catch (InterruptedException exception) {
-                //логгирование
+                LOGGER.error("Ошибка создания изображения");
             }
         }
 

@@ -15,10 +15,10 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 
-//TODO добавить логгирование
-//TODO сделать чтение из JSON
+//TODO сделать чтение из JSON и загрузку дефолт конфига
 //TODO проверка требований тз, проверка кода, рефактор
 //TODO тесты
+//TODO убрать Funtion Utils
 
 @Command(name = "Fractal flame application", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Runnable {
@@ -37,17 +37,20 @@ public class Application implements Runnable {
 
         ConfigLoadService loadService = new ConfigLoadService(arguments, new ConfigLoader());
         AppConfig config = loadService.load();
+        LOGGER.info("конфиг загружен успешно {}", config);
 
         ProbabilityNormalizer.normalizationProbabilities(config.nonLinearFunctions());
 
         FractalGeneratorService generator = new FractalGeneratorService();
-
         Image picture = generator.generate(config);
+        LOGGER.info("Изображение успешно сгенерировано");
 
         ColorHandler handler = new ColorHandler();
         handler.handle(picture);
+        LOGGER.info("Цветокоррекция успешно завершена");
 
         LocalSaver saver = new LocalSaver();
         saver.save("Test.png", picture);
+        LOGGER.info("Изображение успешно сохранено");
     }
 }

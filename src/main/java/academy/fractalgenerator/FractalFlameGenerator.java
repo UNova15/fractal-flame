@@ -8,13 +8,17 @@ import academy.dto.Image;
 import academy.dto.Pixel;
 import academy.functions.nonlinearfunctions.AbstractFunction;
 import academy.functions.nonlinearfunctions.NonLinearFunction;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.Map;
 
 public class FractalFlameGenerator implements Runnable {
+    private static final Logger LOGGER = LoggerFactory.getLogger(FractalFlameGenerator.class);
 
     private static final double BOUNDARY = 1.0;
     private static final int NUMBER_OF_WARM_UP_ITERATIONS = 100;
+    private final int LOGGING_INTERVAL;
 
     private final Image picture;
     private final Palette palette;
@@ -41,6 +45,7 @@ public class FractalFlameGenerator implements Runnable {
 
         this.scaleX = config.width() / 2.0 * BOUNDARY;
         this.scaleY = config.height() / 2.0 * BOUNDARY;
+        LOGGING_INTERVAL = iterationsCount / 4;
     }
 
     @Override
@@ -53,6 +58,9 @@ public class FractalFlameGenerator implements Runnable {
 
         for (int i = -NUMBER_OF_WARM_UP_ITERATIONS; i < iterationsCount; i++) {
 
+            if (i % LOGGING_INTERVAL == 0) {
+                LOGGER.info("Поток {} сделал {}% итераций", Thread.currentThread().getName(), (i / (double) iterationsCount) * 100);
+            }
 
             AffineFunction affineFunction = selector.selectAffineFunction(affineFunctions);
             NonLinearFunction nonLinearFunction = selector.selectNonLinearFunction(nonLinearFunctions);
@@ -77,6 +85,7 @@ public class FractalFlameGenerator implements Runnable {
 
             }
         }
+        LOGGER.info("Поток {} сделал 100% итераций", Thread.currentThread().getName());
     }
 
     private boolean isInBorders(double x, double y) {
