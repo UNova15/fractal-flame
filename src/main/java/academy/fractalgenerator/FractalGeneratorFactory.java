@@ -1,8 +1,8 @@
 package academy.fractalgenerator;
 
 import academy.fractalgenerator.utils.Palette;
-import academy.dto.AppConfig;
-import academy.dto.FractalGeneratorConfig;
+import academy.dto.configs.AppConfig;
+import academy.dto.configs.FractalGeneratorConfig;
 import academy.dto.Image;
 import academy.fractalgenerator.utils.FractalComponentSelector;
 import java.util.ArrayList;

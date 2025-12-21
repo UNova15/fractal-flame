@@ -1,6 +1,6 @@
 package academy.fractalgenerator;
 
-import academy.dto.AppConfig;
+import academy.dto.configs.AppConfig;
 import academy.dto.Image;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

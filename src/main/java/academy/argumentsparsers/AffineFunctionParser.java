@@ -1,6 +1,7 @@
 package academy.argumentsparsers;
 
 import academy.functions.AffineFunction;
+import academy.functions.FunctionUtils;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -25,12 +26,9 @@ public class AffineFunctionParser {
                 String paramsName = AFFINE_PARAMS_NAMES.get(i);
                 params.put(paramsName, value);
             }
-
-            double color = Double.parseDouble(param[COUNT_OF_AFFINE_PARAMS]);
-
+            double color = FunctionUtils.generateColorWithParams(params);
             parsedParams.add(new AffineFunction(params, color));
         }
         return parsedParams;
     }
-
 }

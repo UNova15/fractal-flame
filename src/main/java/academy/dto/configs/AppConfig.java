@@ -1,4 +1,4 @@
-package academy.dto;
+package academy.dto.configs;
 
 import academy.functions.AffineFunction;
 import academy.functions.nonlinearfunctions.AbstractFunction;

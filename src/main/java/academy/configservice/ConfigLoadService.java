@@ -1,7 +1,7 @@
 package academy.configservice;
 
 import academy.commandlinearguments.CommandLineArgs;
-import academy.dto.AppConfig;
+import academy.dto.configs.AppConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 

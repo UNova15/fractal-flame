@@ -1,6 +1,6 @@
 package academy.configservice.parsers;
 
-import academy.dto.AppConfig;
+import academy.dto.configs.AppConfig;
 
 public interface ConfigParser {
     AppConfig parse();

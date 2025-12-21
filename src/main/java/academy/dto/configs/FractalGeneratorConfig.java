@@ -1,5 +1,6 @@
-package academy.dto;
+package academy.dto.configs;
 
+import academy.dto.Image;
 import academy.fractalgenerator.utils.Palette;
 import academy.fractalgenerator.utils.FractalComponentSelector;
 import academy.functions.AffineFunction;

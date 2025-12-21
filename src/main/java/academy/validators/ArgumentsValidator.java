@@ -19,6 +19,9 @@ public class ArgumentsValidator {
 
 
     public static boolean isValidArguments(ConfigArguments config) {
+        if(config == null){
+            return false;
+        }
 
         return isValidFunctions(config.getFunctions())
             && isValidAffineParams(config.getAffineParams())
@@ -30,6 +33,9 @@ public class ArgumentsValidator {
     }
 
     public static boolean isValidConfigPath(String configPath) {
+        if(configPath == null){
+            return false;
+        }
 
         if (!configPath.endsWith(".json")) {
             LOGGER.error("Ошибка чтения пути конфига {}", configPath);
