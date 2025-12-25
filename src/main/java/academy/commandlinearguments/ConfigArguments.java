@@ -5,7 +5,7 @@ import picocli.CommandLine.Option;
 public class ConfigArguments {
 
     @Option(
-        names = {"-w","--width"},
+        names = {"-w", "--width"},
         description = "Screen width",
         required = true
     )
@@ -59,6 +59,28 @@ public class ConfigArguments {
         required = true
     )
     private String functions;
+
+    @Option(
+        names = {"-g", "--gamma-correction"},
+        description = "Enabled gamma correction",
+        required = false
+    )
+    private boolean isGammaCorrectionEnabled;
+
+    @Option(
+        names = {"--gamma"},
+        description = "Value of gamma correction",
+        required = false
+    )
+    private double valueOfGamma;
+
+    public boolean isGammaCorrectionEnabled(){
+        return isGammaCorrectionEnabled;
+    }
+
+    public double getValueOfGamma(){
+        return valueOfGamma;
+    }
 
     public int getWidth() {
         return width;

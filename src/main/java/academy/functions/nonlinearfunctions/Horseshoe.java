@@ -1,7 +1,7 @@
 package academy.functions.nonlinearfunctions;
 
-import academy.functions.FunctionUtils;
 import java.util.Map;
+import static java.lang.Math.sqrt;
 
 public class Horseshoe extends AbstractFunction {
 
@@ -11,7 +11,8 @@ public class Horseshoe extends AbstractFunction {
 
     @Override
     public Double[] apply(double x, double y, Map<String, Double> functionArgs) {
-        double totalMultiplier = 1 / FunctionUtils.calculateDistance(x, y);
+        double r = sqrt(x * x + y * y);
+        double totalMultiplier = 1 / r;
 
         double newX = totalMultiplier * (x - y) * (x + y);
         double newY = totalMultiplier * (2 * x * y);

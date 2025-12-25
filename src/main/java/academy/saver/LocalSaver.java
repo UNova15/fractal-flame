@@ -2,6 +2,7 @@ package academy.saver;
 
 import academy.dto.Image;
 import academy.dto.Pixel;
+import academy.dto.configs.AppConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import javax.imageio.ImageIO;
@@ -11,9 +12,14 @@ import java.io.IOException;
 
 public class LocalSaver implements Saver {
     private static final Logger LOGGER = LoggerFactory.getLogger(LocalSaver.class);
+    private final String path;
+
+    public LocalSaver(AppConfig config){
+        this.path = config.outputPath().toString();
+    }
 
     @Override
-    public void save(String filename, Image picture) throws RuntimeException{
+    public void save(Image picture) throws RuntimeException {
         int width = picture.getPixels().length;
         int height = picture.getPixels()[0].length;
 
@@ -32,8 +38,9 @@ public class LocalSaver implements Saver {
         }
 
         try {
-            ImageIO.write(image, "PNG", new File(filename));
-            System.out.println("Изображение сохранено: " + filename);
+            ImageIO.write(image, "PNG", new File(path));
+            LOGGER.info("Изображение успешно сохранено");
+            System.out.println("Изображение сохранено: " + path);
         } catch (IOException exception) {
             LOGGER.error("Ошибка сохранения изображения");
             throw new RuntimeException(exception);

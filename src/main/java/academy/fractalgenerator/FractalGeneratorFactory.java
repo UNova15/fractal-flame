@@ -15,14 +15,14 @@ public class FractalGeneratorFactory {
         SplittableRandom random = new SplittableRandom(appConfig.seed());
 
         for (int i = 0; i < appConfig.countOfThreads(); i++) {
-            FractalGeneratorConfig generatorConfig = createConfig(appConfig, image, random.split());
+            FractalGeneratorConfig generatorConfig = createGeneratorConfig(appConfig, image, random.split());
             FractalFlameGenerator generator = new FractalFlameGenerator(generatorConfig);
             generators.add(generator);
         }
         return generators;
     }
 
-    private static FractalGeneratorConfig createConfig(AppConfig appConfig, Image image, SplittableRandom random) {
+    private static FractalGeneratorConfig createGeneratorConfig(AppConfig appConfig, Image image, SplittableRandom random) {
         int countOfIterationsInThreads = appConfig.iterationsCount() / appConfig.countOfThreads();
         FractalComponentSelector selector = new FractalComponentSelector(random);
         Palette palette = new Palette();

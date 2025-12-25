@@ -42,7 +42,9 @@ public class ColorHandler {
                 newColor[i] = scaled / maxColor;
             }
 
-            applyGammaCorrections(newColor);
+            if (gamma != 0) {
+                applyGammaCorrections(newColor);
+            }
 
             int[] normalized = normalizationPixels(newColor);
             pixel.setColor(normalized);
@@ -92,5 +94,4 @@ public class ColorHandler {
 
         return finalColor;
     }
-
 }

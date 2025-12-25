@@ -15,6 +15,27 @@ public class JsonConfig {
     private String outputPath;
     @JsonProperty("affine_params")
     private List<AffineFunctionJson> affineParams;
+    @JsonProperty("gamma")
+    private double valueOfGamma;
+    @JsonProperty("gamma_correction")
+    private boolean isGammaCorrectionEnabled;
+
+
+    public double getValueOfGamma() {
+        return valueOfGamma;
+    }
+
+    public boolean isGammaCorrectionEnabled() {
+        return isGammaCorrectionEnabled;
+    }
+
+    public void setValueOfGamma(double valueOfGamma) {
+        this.valueOfGamma = valueOfGamma;
+    }
+
+    public void setGammaCorrectionFlag(boolean gammaCorrectionEnabled) {
+        isGammaCorrectionEnabled = gammaCorrectionEnabled;
+    }
 
     public void setIterationCount(int iterationCount) {
         this.iterationCount = iterationCount;

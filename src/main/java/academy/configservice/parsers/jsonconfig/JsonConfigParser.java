@@ -31,19 +31,21 @@ public class JsonConfigParser implements ConfigParser {
         try {
             ObjectMapper mapper = new ObjectMapper();
             JsonConfig config = mapper.readValue(jsonConfig, JsonConfig.class);
-            return parseJsonToAppConfig(config);
+            return parseJsonConfigToAppConfig(config);
         } catch (JsonProcessingException exception) {
             LOGGER.error("Ошибка парсинга JSON {}", jsonConfig);
             throw new IllegalArgumentException();
         }
     }
 
-    private AppConfig parseJsonToAppConfig(JsonConfig jsonConfig) {
+    private AppConfig parseJsonConfigToAppConfig(JsonConfig jsonConfig) {
         int height = jsonConfig.getHeight();
         int width = jsonConfig.getWidth();
         int countOfThreads = jsonConfig.getThreads();
         int iterationsCount = jsonConfig.getIterationCount();
         long seed = jsonConfig.getSeed();
+        boolean isGammaCorrectionEnabled = jsonConfig.isGammaCorrectionEnabled();
+        double valueOfGamma = jsonConfig.getValueOfGamma();
         Path outputPath = Path.of(jsonConfig.getOutputPath());
 
         List<AbstractFunction> nonLinear = jsonConfig.getFunctions().stream()
@@ -55,7 +57,8 @@ public class JsonConfigParser implements ConfigParser {
             .toList();
 
         return new AppConfig(height, width, seed, iterationsCount,
-            countOfThreads, outputPath, affine, nonLinear);
+            countOfThreads, outputPath, affine, nonLinear,
+            isGammaCorrectionEnabled, valueOfGamma);
     }
 
     private AbstractFunction parseNonLinearJsonFunctionToNonLinear(NonLinearJsonFunction jsonFunction) {

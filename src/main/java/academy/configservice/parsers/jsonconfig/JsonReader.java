@@ -19,7 +19,7 @@ public class JsonReader {
             return Files.readString(configPath);
         } catch (IOException exception) {
             LOGGER.error("Ошибка чтения JSON файла {}",configPath);
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(exception);
         }
     }
 }

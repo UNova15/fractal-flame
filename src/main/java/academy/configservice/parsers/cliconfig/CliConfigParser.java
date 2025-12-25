@@ -6,7 +6,6 @@ import academy.configservice.parsers.ConfigParser;
 import academy.dto.configs.AppConfig;
 import java.nio.file.Path;
 
-
 public class CliConfigParser implements ConfigParser {
     private final ConfigArguments arguments;
     private final AffineFunctionParser affineParser;
@@ -22,6 +21,7 @@ public class CliConfigParser implements ConfigParser {
 
     @Override
     public AppConfig parse() {
+        Path path = Path.of(arguments.getOutputPath());
 
         return new AppConfig(
             arguments.getHeight(),
@@ -29,9 +29,11 @@ public class CliConfigParser implements ConfigParser {
             arguments.getSeed(),
             arguments.getIterationCount(),
             arguments.getCountOfThreads(),
-            Path.of(arguments.getOutputPath()),
+            path,
             affineParser.parseFunction(arguments.getAffineParams()),
-            nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions())
+            nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions()),
+            arguments.isGammaCorrectionEnabled(),
+            arguments.getValueOfGamma()
         );
     }
 }

@@ -9,20 +9,22 @@ import static academy.validators.ArgumentsValidator.*;
 
 public class ConfigLoadService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigLoadService.class);
+    private static final String DEFAULT_PATH = "src/main/resources/config.json";
 
     private final CommandLineArgs arguments;
-    private final ConfigLoader loadService;
+    private final ConfigLoader loader;
 
     public ConfigLoadService(CommandLineArgs arguments, ConfigLoader loadService) {
         this.arguments = arguments;
-        this.loadService = loadService;
+        this.loader = loadService;
     }
 
     public AppConfig load() {
-        if (arguments.getConfigPath() == null && arguments.getConfig() == null) {
+        AppConfig config;
+
+        if (!arguments.areParametersPassed()) {
             LOGGER.info("Аргументы командной строки не обнаружены, чтения стандартной конфигурации");
-            //загрузка дефол конфига
-            throw new IllegalArgumentException();
+            return loader.readJsonConfig(DEFAULT_PATH);
         }
 
         if (!isValidArguments(arguments.getConfig()) && !isValidConfigPath(arguments.getConfigPath())) {
@@ -31,10 +33,13 @@ public class ConfigLoadService {
 
         if (arguments.configIsPresent()) {
             LOGGER.info("Чтение параметров из командной строки");
-            return loadService.readCliConfig(arguments.getConfig());
+            config = loader.readCliConfig(arguments.getConfig());
         } else {
             LOGGER.info("Чтение параметров JSON файла");
-            return loadService.readJsonConfig(arguments.getConfigPath());
+            config = loader.readJsonConfig(arguments.getConfigPath());
         }
+
+        LOGGER.info("конфиг загружен успешно {}", config);
+        return config;
     }
 }

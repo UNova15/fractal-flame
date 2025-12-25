@@ -1,14 +1,8 @@
 package academy.functions;
 
 import java.util.Map;
-import static java.lang.Math.*;
 
 public class FunctionUtils {
-    //TODO delete
-    public static double calculateDistance(double x, double y) {
-        return sqrt(x * x + y * y);
-    }
-
     public static double generateColorWithParams(Map<String, Double> params) {
         double a = params.get("a");
         double b = params.get("b");
