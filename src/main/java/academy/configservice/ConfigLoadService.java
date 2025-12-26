@@ -1,11 +1,11 @@
 package academy.configservice;
 
+import static academy.validators.ArgumentsValidator.*;
+
 import academy.commandlinearguments.CommandLineArgs;
 import academy.dto.configs.AppConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import static academy.validators.ArgumentsValidator.*;
 
 public class ConfigLoadService {
     private static final Logger LOGGER = LoggerFactory.getLogger(ConfigLoadService.class);

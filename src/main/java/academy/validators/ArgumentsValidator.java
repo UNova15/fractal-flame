@@ -3,37 +3,35 @@ package academy.validators;
 import academy.argumentsparsers.AffineFunctionParser;
 import academy.argumentsparsers.NonLinearFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
+import java.nio.file.Path;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import java.io.File;
-import java.nio.file.Path;
 
 public class ArgumentsValidator {
     private static final Logger LOGGER = LoggerFactory.getLogger(ArgumentsValidator.class);
 
-    private final static NonLinearFunctionParser nonLinearParser = new NonLinearFunctionParser();
-    private final static AffineFunctionParser affineParser = new AffineFunctionParser();
-    private final static int MIN_COUNT_ITERATIONS = 100;
-    private final static int MIN_WIDTH = 120;
-    private final static int MIN_HEIGHT = 120;
-
+    private static final NonLinearFunctionParser nonLinearParser = new NonLinearFunctionParser();
+    private static final AffineFunctionParser affineParser = new AffineFunctionParser();
+    private static final int MIN_COUNT_ITERATIONS = 100;
+    private static final int MIN_WIDTH = 120;
+    private static final int MIN_HEIGHT = 120;
 
     public static boolean isValidArguments(ConfigArguments config) {
-        if(config == null){
+        if (config == null) {
             return false;
         }
 
         return isValidFunctions(config.getFunctions())
-            && isValidAffineParams(config.getAffineParams())
-            && isValidCountOfThreads(config.getCountOfThreads())
-            && isValidHeight(config.getHeight())
-            && isValidWidth(config.getWidth())
-            && isValidOutputPath(config.getOutputPath())
-            && isValidIterationCount(config.getIterationCount());
+                && isValidAffineParams(config.getAffineParams())
+                && isValidCountOfThreads(config.getCountOfThreads())
+                && isValidHeight(config.getHeight())
+                && isValidWidth(config.getWidth())
+                && isValidOutputPath(config.getOutputPath())
+                && isValidIterationCount(config.getIterationCount());
     }
 
     public static boolean isValidConfigPath(String configPath) {
-        if(configPath == null){
+        if (configPath == null) {
             return false;
         }
 
@@ -44,7 +42,7 @@ public class ArgumentsValidator {
 
         try {
             Path path = Path.of(configPath);
-            File config = new File(configPath);
+            path.toFile();
         } catch (IllegalArgumentException exception) {
             LOGGER.error("Ошибка чтения пути конфига {}", configPath);
             return false;
@@ -74,7 +72,7 @@ public class ArgumentsValidator {
 
     private static boolean isValidOutputPath(String outputPath) {
         try {
-            Path path = Path.of(outputPath);
+            Path.of(outputPath);
             return true;
         } catch (IllegalArgumentException exception) {
             LOGGER.error("Ошибка чтения пути конечного файла {}", outputPath);

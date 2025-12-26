@@ -13,6 +13,6 @@ public class Sinusoidal extends AbstractFunction {
         double newX = Math.sin(x);
         double newY = Math.sin(y);
 
-        return new Double[]{newX, newY};
+        return new Double[] {newX, newY};
     }
 }

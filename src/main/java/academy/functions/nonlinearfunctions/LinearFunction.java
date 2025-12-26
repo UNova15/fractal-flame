@@ -10,6 +10,6 @@ public class LinearFunction extends AbstractFunction {
 
     @Override
     public Double[] apply(double x, double y, Map<String, Double> functionArgs) {
-        return new Double[]{x, y};
+        return new Double[] {x, y};
     }
 }

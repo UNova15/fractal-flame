@@ -1,7 +1,8 @@
 package academy.functions.nonlinearfunctions;
 
-import java.util.Map;
 import static java.lang.Math.*;
+
+import java.util.Map;
 
 public class Swirl extends AbstractFunction {
 
@@ -16,6 +17,6 @@ public class Swirl extends AbstractFunction {
         double newX = x * sin(r * r) - y * cos(r * r);
         double newY = x * cos(r * r) + y * sin(r * r);
 
-        return new Double[]{newX, newY};
+        return new Double[] {newX, newY};
     }
 }

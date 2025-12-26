@@ -3,18 +3,18 @@ package academy.saver;
 import academy.dto.Image;
 import academy.dto.Pixel;
 import academy.dto.configs.AppConfig;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Path;
+import javax.imageio.ImageIO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import javax.imageio.ImageIO;
-import java.awt.image.BufferedImage;
-import java.io.File;
-import java.io.IOException;
 
 public class LocalSaver implements Saver {
     private static final Logger LOGGER = LoggerFactory.getLogger(LocalSaver.class);
     private final String path;
 
-    public LocalSaver(AppConfig config){
+    public LocalSaver(AppConfig config) {
         this.path = config.outputPath().toString();
     }
 
@@ -38,7 +38,7 @@ public class LocalSaver implements Saver {
         }
 
         try {
-            ImageIO.write(image, "PNG", new File(path));
+            ImageIO.write(image, "PNG", Path.of(path).toFile());
             LOGGER.info("Изображение успешно сохранено");
             System.out.println("Изображение сохранено: " + path);
         } catch (IOException exception) {

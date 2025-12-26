@@ -1,7 +1,8 @@
 package academy.functions.nonlinearfunctions;
 
-import java.util.Map;
 import static java.lang.Math.*;
+
+import java.util.Map;
 
 public class Popcorn extends AbstractFunction {
 
@@ -15,6 +16,6 @@ public class Popcorn extends AbstractFunction {
         double newX = x + functionArgs.get("c") * sin(tan(3 * y));
         double newY = y + functionArgs.get("f") * sin(tan(3 * x));
 
-        return new Double[]{newX, newY};
+        return new Double[] {newX, newY};
     }
 }

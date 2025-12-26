@@ -14,9 +14,8 @@ public class CliConfigParser implements ConfigParser {
     private final AffineFunctionParser affineParser;
     private final NonLinearFunctionCreator nonLinearCreator;
 
-    public CliConfigParser(ConfigArguments arguments,
-                           AffineFunctionParser affineParser,
-                           NonLinearFunctionCreator nonLinearCreator) {
+    public CliConfigParser(
+            ConfigArguments arguments, AffineFunctionParser affineParser, NonLinearFunctionCreator nonLinearCreator) {
         this.arguments = arguments;
         this.affineParser = affineParser;
         this.nonLinearCreator = nonLinearCreator;
@@ -26,20 +25,20 @@ public class CliConfigParser implements ConfigParser {
     public AppConfig parse() {
         Path path = Path.of(arguments.getOutputPath());
         List<AffineFunction> affineFunctions = affineParser.parseFunction(arguments.getAffineParams());
-        List<AbstractFunction> nonLinearFunctions = nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions());
+        List<AbstractFunction> nonLinearFunctions =
+                nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions());
 
         return new AppConfig(
-            arguments.getHeight(),
-            arguments.getWidth(),
-            arguments.getSeed(),
-            arguments.getIterationCount(),
-            arguments.getCountOfThreads(),
-            path,
-            affineFunctions,
-            nonLinearFunctions,
-            arguments.isGammaCorrectionEnabled(),
-            arguments.getValueOfGamma(),
-            arguments.getSymmetryLevel()
-        );
+                arguments.getHeight(),
+                arguments.getWidth(),
+                arguments.getSeed(),
+                arguments.getIterationCount(),
+                arguments.getCountOfThreads(),
+                path,
+                affineFunctions,
+                nonLinearFunctions,
+                arguments.isGammaCorrectionEnabled(),
+                arguments.getValueOfGamma(),
+                arguments.getSymmetryLevel());
     }
 }

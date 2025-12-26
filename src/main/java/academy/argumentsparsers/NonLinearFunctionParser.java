@@ -13,7 +13,6 @@ public class NonLinearFunctionParser {
     public Map<NonLinearFunctionTypes, Double> parseFunction(String functions) throws IllegalArgumentException {
         Map<NonLinearFunctionTypes, Double> validFunctions = new HashMap<>();
 
-
         for (String function : functions.split(FUNCTIONS_SEPARATOR)) {
             String[] splitFunction = function.split(SEPARATOR_FUNCTION_NAME_AND_WEIGHT);
 

@@ -11,9 +11,12 @@ public class FunctionUtils {
         double e = params.get("e");
         double f = params.get("f");
 
-        double sum = Math.sin(a * 100) + Math.cos(b * 100)
-            + Math.sin(c * 100) + Math.cos(d * 100)
-            + Math.sin(e * 100) + Math.cos(f * 100);
+        double sum = Math.sin(a * 100)
+                + Math.cos(b * 100)
+                + Math.sin(c * 100)
+                + Math.cos(d * 100)
+                + Math.sin(e * 100)
+                + Math.cos(f * 100);
 
         double normalized = (sum + 6) / 12;
         return normalized % 1.0;

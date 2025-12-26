@@ -1,7 +1,8 @@
 package academy.functions.nonlinearfunctions;
 
-import java.util.Map;
 import static java.lang.Math.sqrt;
+
+import java.util.Map;
 
 public class Spherical extends AbstractFunction {
 
@@ -17,8 +18,6 @@ public class Spherical extends AbstractFunction {
         double newX = totalMultiplier * x;
         double newY = totalMultiplier * y;
 
-        return new Double[]{newX, newY};
+        return new Double[] {newX, newY};
     }
-
-
 }

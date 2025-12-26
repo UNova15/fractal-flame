@@ -1,10 +1,10 @@
 package academy.fractalgenerator;
 
-import academy.fractalgenerator.utils.Palette;
+import academy.dto.Image;
 import academy.dto.configs.AppConfig;
 import academy.dto.configs.FractalGeneratorConfig;
-import academy.dto.Image;
 import academy.fractalgenerator.utils.FractalComponentSelector;
+import academy.fractalgenerator.utils.Palette;
 import academy.fractalgenerator.utils.SymmetryHandler;
 import java.util.ArrayList;
 import java.util.List;
@@ -23,14 +23,22 @@ public class FractalGeneratorFactory {
         return generators;
     }
 
-    private static FractalGeneratorConfig createGeneratorConfig(AppConfig appConfig, Image image, SplittableRandom random) {
+    private static FractalGeneratorConfig createGeneratorConfig(
+            AppConfig appConfig, Image image, SplittableRandom random) {
         int countOfIterationsInThreads = appConfig.iterationsCount() / appConfig.countOfThreads();
         FractalComponentSelector selector = new FractalComponentSelector(random);
         Palette palette = new Palette();
         SymmetryHandler symmetryHandler = new SymmetryHandler(appConfig.symmetryLevel());
 
-        return new FractalGeneratorConfig(image, selector, palette, appConfig.affineFunctions(),
-            appConfig.nonLinearFunctions(), symmetryHandler, countOfIterationsInThreads,
-            appConfig.width(), appConfig.height());
+        return new FractalGeneratorConfig(
+                image,
+                selector,
+                palette,
+                appConfig.affineFunctions(),
+                appConfig.nonLinearFunctions(),
+                symmetryHandler,
+                countOfIterationsInThreads,
+                appConfig.width(),
+                appConfig.height());
     }
 }

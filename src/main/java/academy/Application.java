@@ -1,10 +1,10 @@
 package academy;
 
 import academy.commandlinearguments.CommandLineArgs;
-import academy.configservice.ConfigLoader;
 import academy.configservice.ConfigLoadService;
-import academy.dto.configs.AppConfig;
+import academy.configservice.ConfigLoader;
 import academy.dto.Image;
+import academy.dto.configs.AppConfig;
 import academy.fractalgenerator.FractalGeneratorService;
 import academy.fractalgenerator.utils.ProbabilityNormalizer;
 import academy.saver.LocalSaver;

@@ -1,9 +1,9 @@
 package academy.fractalgenerator.postprocessing;
 
+import static java.lang.Math.*;
+
 import academy.dto.Image;
 import academy.dto.Pixel;
-
-import static java.lang.Math.*;
 
 public class ColorHandler {
     private static final double DEFAULT_GAMMA = 2.2;
@@ -49,10 +49,8 @@ public class ColorHandler {
             int[] normalized = normalizationPixels(newColor);
             pixel.setColor(normalized);
         } else {
-            pixel.setColor(new int[]{0, 0, 0});
+            pixel.setColor(new int[] {0, 0, 0});
         }
-
-
     }
 
     private double findMaxColor(Image picture) {

@@ -1,14 +1,14 @@
 package academy.fractalgenerator;
 
-import academy.dto.configs.AppConfig;
 import academy.dto.Image;
+import academy.dto.configs.AppConfig;
 import academy.fractalgenerator.postprocessing.ColorHandler;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FractalGeneratorService {
     private static final Logger LOGGER = LoggerFactory.getLogger(FractalGeneratorService.class);
@@ -36,15 +36,14 @@ public class FractalGeneratorService {
 
             for (FractalFlameGenerator generator : generators) {
                 executorService.submit(() -> {
-                        try {
-                            generator.run();
-                        } catch (Exception exception) {
-                            LOGGER.error("Ошибка работы потока");
-                        } finally {
-                            latch.countDown();
-                        }
+                    try {
+                        generator.run();
+                    } catch (Exception exception) {
+                        LOGGER.error("Ошибка работы потока");
+                    } finally {
+                        latch.countDown();
                     }
-                );
+                });
             }
 
             try {
@@ -69,4 +68,3 @@ public class FractalGeneratorService {
         handler.handle(image);
     }
 }
-

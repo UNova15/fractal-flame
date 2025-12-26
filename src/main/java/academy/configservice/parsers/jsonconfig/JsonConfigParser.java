@@ -11,13 +11,13 @@ import academy.functions.FunctionUtils;
 import academy.functions.nonlinearfunctions.AbstractFunction;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
-//TODO вынести в отдельный класс парсинг JsonConfig - AppConfig
+// TODO вынести в отдельный класс парсинг JsonConfig - AppConfig
 public class JsonConfigParser implements ConfigParser {
     private static final Logger LOGGER = LoggerFactory.getLogger(JsonConfigParser.class);
 
@@ -51,16 +51,25 @@ public class JsonConfigParser implements ConfigParser {
         Path outputPath = Path.of(jsonConfig.getOutputPath());
 
         List<AbstractFunction> nonLinear = jsonConfig.getFunctions().stream()
-            .map(this::parseNonLinearJsonFunctionToNonLinear)
-            .toList();
+                .map(this::parseNonLinearJsonFunctionToNonLinear)
+                .toList();
 
         List<AffineFunction> affine = jsonConfig.getAffineParams().stream()
-            .map(this::parseAffineJsonFunctionToAffine)
-            .toList();
+                .map(this::parseAffineJsonFunctionToAffine)
+                .toList();
 
-        return new AppConfig(height, width, seed, iterationsCount,
-            countOfThreads, outputPath, affine, nonLinear,
-            isGammaCorrectionEnabled, valueOfGamma, symmetryLevel);
+        return new AppConfig(
+                height,
+                width,
+                seed,
+                iterationsCount,
+                countOfThreads,
+                outputPath,
+                affine,
+                nonLinear,
+                isGammaCorrectionEnabled,
+                valueOfGamma,
+                symmetryLevel);
     }
 
     private AbstractFunction parseNonLinearJsonFunctionToNonLinear(NonLinearJsonFunction jsonFunction) {
@@ -71,10 +80,18 @@ public class JsonConfigParser implements ConfigParser {
 
     private AffineFunction parseAffineJsonFunctionToAffine(AffineFunctionJson jsonAffine) {
         Map<String, Double> params = Map.of(
-            "a", jsonAffine.getA(), "b", jsonAffine.getB(),
-            "c", jsonAffine.getC(), "d", jsonAffine.getD(),
-            "e", jsonAffine.getE(), "f", jsonAffine.getF()
-        );
+                "a",
+                jsonAffine.getA(),
+                "b",
+                jsonAffine.getB(),
+                "c",
+                jsonAffine.getC(),
+                "d",
+                jsonAffine.getD(),
+                "e",
+                jsonAffine.getE(),
+                "f",
+                jsonAffine.getF());
         double color = FunctionUtils.generateColorWithParams(params);
         return new AffineFunction(params, color);
     }

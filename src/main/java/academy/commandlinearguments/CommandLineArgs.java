@@ -11,7 +11,7 @@ public class CommandLineArgs {
     }
 
     public boolean areParametersPassed() {
-        return group!=null;
+        return group != null;
     }
 
     public boolean configPathIsPresent() {
@@ -25,5 +25,4 @@ public class CommandLineArgs {
     public String getConfigPath() {
         return group.configPath;
     }
-
 }

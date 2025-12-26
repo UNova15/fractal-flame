@@ -11,17 +11,21 @@ public class JsonConfig {
 
     @JsonProperty("iteration_count")
     private int iterationCount;
+
     @JsonProperty("output_path")
     private String outputPath;
+
     @JsonProperty("affine_params")
     private List<AffineFunctionJson> affineParams;
+
     @JsonProperty("gamma")
     private double valueOfGamma;
+
     @JsonProperty("gamma_correction")
     private boolean isGammaCorrectionEnabled;
+
     @JsonProperty("symmetry_level")
     private int symmetryLevel;
-
 
     public int getSymmetryLevel() {
         return symmetryLevel;

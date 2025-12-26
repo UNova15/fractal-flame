@@ -1,9 +1,9 @@
 package academy.fractalgenerator.utils;
 
+import static java.lang.Math.*;
+
 import java.util.ArrayList;
 import java.util.List;
-
-import static java.lang.Math.*;
 
 public class SymmetryHandler {
     private final int symmetryLevel;
@@ -23,7 +23,7 @@ public class SymmetryHandler {
             double newX = x * cos(step) - y * sin(step);
             double newY = x * sin(step) + y * cos(step);
 
-            points.add(new double[]{newX, newY});
+            points.add(new double[] {newX, newY});
         }
         return points;
     }

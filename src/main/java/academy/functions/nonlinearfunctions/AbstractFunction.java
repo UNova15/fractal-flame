@@ -21,7 +21,7 @@ public abstract class AbstractFunction implements NonLinearFunction {
         return probability;
     }
 
-    public void setProbability(double probability){
+    public void setProbability(double probability) {
         this.probability = probability;
     }
 }

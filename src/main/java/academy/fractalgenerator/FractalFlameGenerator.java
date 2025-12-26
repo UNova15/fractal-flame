@@ -1,19 +1,19 @@
 package academy.fractalgenerator;
 
-import academy.fractalgenerator.utils.Palette;
-import academy.dto.configs.FractalGeneratorConfig;
-import academy.fractalgenerator.utils.FractalComponentSelector;
-import academy.fractalgenerator.utils.SymmetryHandler;
-import academy.functions.AffineFunction;
 import academy.dto.Image;
 import academy.dto.Pixel;
+import academy.dto.configs.FractalGeneratorConfig;
+import academy.fractalgenerator.utils.FractalComponentSelector;
+import academy.fractalgenerator.utils.Palette;
+import academy.fractalgenerator.utils.SymmetryHandler;
+import academy.functions.AffineFunction;
 import academy.functions.nonlinearfunctions.AbstractFunction;
 import academy.functions.nonlinearfunctions.NonLinearFunction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FractalFlameGenerator implements Runnable {
     private static final Logger LOGGER = LoggerFactory.getLogger(FractalFlameGenerator.class);
@@ -65,7 +65,9 @@ public class FractalFlameGenerator implements Runnable {
         for (int i = -NUMBER_OF_WARM_UP_ITERATIONS; i < iterationsCount; i++) {
 
             if (i % LOGGING_INTERVAL == 0) {
-                LOGGER.info("Поток {} сделал {}% итераций", Thread.currentThread().getName(), (i / (double) iterationsCount) * 100);
+                LOGGER.info(
+                        "Поток {} сделал {}% итераций",
+                        Thread.currentThread().getName(), i / (double) iterationsCount * 100);
             }
 
             AffineFunction affineFunction = selector.selectAffineFunction(affineFunctions);
@@ -83,7 +85,6 @@ public class FractalFlameGenerator implements Runnable {
                 List<int[]> pixels = convertingCoordinatesToPixelCoordinate(coordinates);
 
                 addPointsToImage(pixels, currentColor);
-
             }
         }
         LOGGER.info("Поток {} сделал 100% итераций", Thread.currentThread().getName());
@@ -100,7 +101,7 @@ public class FractalFlameGenerator implements Runnable {
             int pixelY = height - 1 - (int) ((y + BOUNDARY) * scaleY);
 
             if (isPixelCoordinatesInBorders(pixelX, pixelY)) {
-                convertedPoints.add(new int[]{pixelX, pixelY});
+                convertedPoints.add(new int[] {pixelX, pixelY});
             }
         }
         return convertedPoints;
@@ -115,7 +116,8 @@ public class FractalFlameGenerator implements Runnable {
         }
     }
 
-    private Double[] applyCoordinatesFunction(double x, double y, AffineFunction affineFunction, NonLinearFunction nonLinearFunction) {
+    private Double[] applyCoordinatesFunction(
+            double x, double y, AffineFunction affineFunction, NonLinearFunction nonLinearFunction) {
 
         double[] affineResult = applyAffineFunction(x, y, affineFunction);
         x = affineResult[0];
@@ -130,7 +132,7 @@ public class FractalFlameGenerator implements Runnable {
         double newX = affineParams.get("a") * x + affineParams.get("b") * y + affineParams.get("c");
         double newY = affineParams.get("d") * x + affineParams.get("e") * y + affineParams.get("f");
 
-        return new double[]{newX, newY};
+        return new double[] {newX, newY};
     }
 
     private boolean isMathCoordinatesInBorders(double x, double y) {

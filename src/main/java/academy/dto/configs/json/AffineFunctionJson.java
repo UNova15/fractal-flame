@@ -32,7 +32,6 @@ public class AffineFunctionJson {
         this.f = f;
     }
 
-
     public double getC() {
         return c;
     }
@@ -56,6 +55,4 @@ public class AffineFunctionJson {
     public double getE() {
         return e;
     }
-
-
 }
