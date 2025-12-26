@@ -1,12 +1,12 @@
 {
     "size": {
-        "width": 5000,
-        "height": 5000
+        "width": 1920,
+        "height": 1080
     },
-    "iteration_count": 100000000,
+    "iteration_count": 2500,
     "output_path": "result.png",
-    "threads": 16,
-    "seed": 99,
+    "threads": 1,
+    "seed": 5,
     "functions": [
         {
             "name": "spherical",

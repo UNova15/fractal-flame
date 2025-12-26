@@ -5,6 +5,7 @@ import academy.dto.configs.AppConfig;
 import academy.dto.configs.FractalGeneratorConfig;
 import academy.dto.Image;
 import academy.fractalgenerator.utils.FractalComponentSelector;
+import academy.fractalgenerator.utils.SymmetryHandler;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.SplittableRandom;
@@ -26,9 +27,10 @@ public class FractalGeneratorFactory {
         int countOfIterationsInThreads = appConfig.iterationsCount() / appConfig.countOfThreads();
         FractalComponentSelector selector = new FractalComponentSelector(random);
         Palette palette = new Palette();
+        SymmetryHandler symmetryHandler = new SymmetryHandler(appConfig.symmetryLevel());
 
         return new FractalGeneratorConfig(image, selector, palette, appConfig.affineFunctions(),
-            appConfig.nonLinearFunctions(), countOfIterationsInThreads, appConfig.width(),
-            appConfig.height());
+            appConfig.nonLinearFunctions(), symmetryHandler, countOfIterationsInThreads,
+            appConfig.width(), appConfig.height());
     }
 }

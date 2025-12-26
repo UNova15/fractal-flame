@@ -17,6 +17,7 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Map;
 
+//TODO вынести в отдельный класс парсинг JsonConfig - AppConfig
 public class JsonConfigParser implements ConfigParser {
     private static final Logger LOGGER = LoggerFactory.getLogger(JsonConfigParser.class);
 
@@ -46,6 +47,7 @@ public class JsonConfigParser implements ConfigParser {
         long seed = jsonConfig.getSeed();
         boolean isGammaCorrectionEnabled = jsonConfig.isGammaCorrectionEnabled();
         double valueOfGamma = jsonConfig.getValueOfGamma();
+        int symmetryLevel = jsonConfig.getSymmetryLevel();
         Path outputPath = Path.of(jsonConfig.getOutputPath());
 
         List<AbstractFunction> nonLinear = jsonConfig.getFunctions().stream()
@@ -58,7 +60,7 @@ public class JsonConfigParser implements ConfigParser {
 
         return new AppConfig(height, width, seed, iterationsCount,
             countOfThreads, outputPath, affine, nonLinear,
-            isGammaCorrectionEnabled, valueOfGamma);
+            isGammaCorrectionEnabled, valueOfGamma, symmetryLevel);
     }
 
     private AbstractFunction parseNonLinearJsonFunctionToNonLinear(NonLinearJsonFunction jsonFunction) {

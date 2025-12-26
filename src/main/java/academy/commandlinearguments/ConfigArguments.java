@@ -74,11 +74,22 @@ public class ConfigArguments {
     )
     private double valueOfGamma;
 
-    public boolean isGammaCorrectionEnabled(){
+    @Option(
+        names = {"-s", "--symmetry-level"},
+        description = "Level of symmetry",
+        required = false
+    )
+    private int symmetryLevel;
+
+    public int getSymmetryLevel() {
+        return symmetryLevel;
+    }
+
+    public boolean isGammaCorrectionEnabled() {
         return isGammaCorrectionEnabled;
     }
 
-    public double getValueOfGamma(){
+    public double getValueOfGamma() {
         return valueOfGamma;
     }
 

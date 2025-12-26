@@ -3,6 +3,7 @@ package academy.fractalgenerator;
 import academy.fractalgenerator.utils.Palette;
 import academy.dto.configs.FractalGeneratorConfig;
 import academy.fractalgenerator.utils.FractalComponentSelector;
+import academy.fractalgenerator.utils.SymmetryHandler;
 import academy.functions.AffineFunction;
 import academy.dto.Image;
 import academy.dto.Pixel;
@@ -10,6 +11,7 @@ import academy.functions.nonlinearfunctions.AbstractFunction;
 import academy.functions.nonlinearfunctions.NonLinearFunction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -27,24 +29,28 @@ public class FractalFlameGenerator implements Runnable {
     private final List<AffineFunction> affineFunctions;
 
     private final int height;
+    private final int width;
     private final double scaleX;
     private final double scaleY;
 
     private final int iterationsCount;
+    private final SymmetryHandler symmetryHandler;
 
     public FractalFlameGenerator(FractalGeneratorConfig config) {
         this.picture = config.picture();
         this.selector = config.selector();
         this.palette = config.palette();
+        this.symmetryHandler = config.symmetryHandler();
 
         this.nonLinearFunctions = config.nonLinearFunctions();
         this.affineFunctions = config.affineFunctions();
 
         this.height = config.height();
+        this.width = config.width();
         this.iterationsCount = config.iterationsCount();
 
-        this.scaleX = config.width() / 2.0 * BOUNDARY;
-        this.scaleY = config.height() / 2.0 * BOUNDARY;
+        this.scaleX = config.width() / (2.0 * BOUNDARY);
+        this.scaleY = config.height() / (2.0 * BOUNDARY);
         LOGGING_INTERVAL = iterationsCount / 4;
     }
 
@@ -72,36 +78,41 @@ public class FractalFlameGenerator implements Runnable {
             currentX = newCoordinates[0];
             currentY = newCoordinates[1];
 
-            if (i > 0 && isInBorders(currentX, currentY)) {
+            if (i > 0 && isMathCoordinatesInBorders(currentX, currentY)) {
+                List<double[]> coordinates = symmetryHandler.calculateSymmetricalPoints(currentX, currentY);
+                List<int[]> pixels = convertingCoordinatesToPixelCoordinate(coordinates);
 
-                int[] pixels = convertingCoordinatesToPixelCoordinate(currentX, currentY);
-                int pixelX = pixels[0];
-                int pixelY = pixels[1];
-
-                Pixel pixel = picture.getPixel(pixelX, pixelY);
-                int[] rgbColor = palette.parseColorToRgb(currentColor);
-                accumulationColor(rgbColor, pixel);
-                pixel.addHits();
+                addPointsToImage(pixels, currentColor);
 
             }
         }
         LOGGER.info("Поток {} сделал 100% итераций", Thread.currentThread().getName());
     }
 
-    private boolean isInBorders(double x, double y) {
-        return x < BOUNDARY && x > -BOUNDARY && y < BOUNDARY && y > -BOUNDARY;
+    private List<int[]> convertingCoordinatesToPixelCoordinate(List<double[]> points) {
+        List<int[]> convertedPoints = new ArrayList<>();
+
+        for (double[] point : points) {
+            double x = point[0];
+            double y = point[1];
+
+            int pixelX = (int) ((x + BOUNDARY) * scaleX);
+            int pixelY = height - 1 - (int) ((y + BOUNDARY) * scaleY);
+
+            if (isPixelCoordinatesInBorders(pixelX, pixelY)) {
+                convertedPoints.add(new int[]{pixelX, pixelY});
+            }
+        }
+        return convertedPoints;
     }
 
-    private void accumulationColor(int[] rgbColor, Pixel currentPixel) {
-        currentPixel.addColor(rgbColor);
-    }
-
-
-    private int[] convertingCoordinatesToPixelCoordinate(double x, double y) {
-        int pixelX = (int) ((x + BOUNDARY) * scaleX);
-        int pixelY = height - 1 - (int) ((y + BOUNDARY) * scaleY);
-
-        return new int[]{pixelX, pixelY};
+    private void addPointsToImage(List<int[]> points, double currentColor) {
+        for (int[] point : points) {
+            Pixel pixel = picture.getPixel(point[0], point[1]);
+            int[] rgbColor = palette.parseColorToRgb(currentColor);
+            pixel.addHits();
+            pixel.addColor(rgbColor);
+        }
     }
 
     private Double[] applyCoordinatesFunction(double x, double y, AffineFunction affineFunction, NonLinearFunction nonLinearFunction) {
@@ -120,5 +131,13 @@ public class FractalFlameGenerator implements Runnable {
         double newY = affineParams.get("d") * x + affineParams.get("e") * y + affineParams.get("f");
 
         return new double[]{newX, newY};
+    }
+
+    private boolean isMathCoordinatesInBorders(double x, double y) {
+        return x < BOUNDARY && x > -BOUNDARY && y < BOUNDARY && y > -BOUNDARY;
+    }
+
+    private boolean isPixelCoordinatesInBorders(int x, int y) {
+        return x <= width && x >= 0 && y <= height && y >= 0;
     }
 }

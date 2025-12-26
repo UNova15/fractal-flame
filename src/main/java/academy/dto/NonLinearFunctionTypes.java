@@ -1,12 +1,6 @@
 package academy.dto;
 
-import academy.functions.nonlinearfunctions.AbstractFunction;
-import academy.functions.nonlinearfunctions.Horseshoe;
-import academy.functions.nonlinearfunctions.LinearFunction;
-import academy.functions.nonlinearfunctions.Popcorn;
-import academy.functions.nonlinearfunctions.Sinusoidal;
-import academy.functions.nonlinearfunctions.Spherical;
-import academy.functions.nonlinearfunctions.Swirl;
+import academy.functions.nonlinearfunctions.*;
 import java.util.function.Function;
 
 public enum NonLinearFunctionTypes {

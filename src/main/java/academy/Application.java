@@ -12,10 +12,6 @@ import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
 
-//TODO проверка требований тз, проверка кода, рефактор
-//TODO добавить поддержку симметрии
-//TODO тесты
-
 @Command(name = "Fractal flame application", version = "1.0", mixinStandardHelpOptions = true)
 public class Application implements Runnable {
     @Mixin

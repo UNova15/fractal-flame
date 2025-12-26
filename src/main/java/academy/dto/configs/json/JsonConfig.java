@@ -19,7 +19,17 @@ public class JsonConfig {
     private double valueOfGamma;
     @JsonProperty("gamma_correction")
     private boolean isGammaCorrectionEnabled;
+    @JsonProperty("symmetry_level")
+    private int symmetryLevel;
 
+
+    public int getSymmetryLevel() {
+        return symmetryLevel;
+    }
+
+    public void setSymmetryLevel(int symmetryLevel) {
+        this.symmetryLevel = symmetryLevel;
+    }
 
     public double getValueOfGamma() {
         return valueOfGamma;
