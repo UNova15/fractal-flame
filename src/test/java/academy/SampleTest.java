@@ -5,6 +5,15 @@ import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import org.instancio.Instancio;
 import org.junit.jupiter.api.Test;
 
+
+
+//TODO план тестирования
+//1)тестирование валидации+
+//2) тестирование загрузки логов(парсинг, заполнение конфигов)
+//3) тестирование обработки(сюда входят - выбор функции, применение функций,
+//обработка цветов,симметрии (доп логики) )
+//4)тестирование сохранения
+
 public class SampleTest {
     record Student(String name, int grade) {}
 

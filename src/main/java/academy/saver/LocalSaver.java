@@ -12,10 +12,10 @@ import org.slf4j.LoggerFactory;
 
 public class LocalSaver implements Saver {
     private static final Logger LOGGER = LoggerFactory.getLogger(LocalSaver.class);
-    private final String path;
+    private final Path path;
 
     public LocalSaver(AppConfig config) {
-        this.path = config.outputPath().toString();
+        this.path = config.outputPath();
     }
 
     @Override
@@ -38,7 +38,7 @@ public class LocalSaver implements Saver {
         }
 
         try {
-            ImageIO.write(image, "PNG", Path.of(path).toFile());
+            ImageIO.write(image, "PNG", path.toFile());
             LOGGER.info("Изображение успешно сохранено");
             System.out.println("Изображение сохранено: " + path);
         } catch (IOException exception) {

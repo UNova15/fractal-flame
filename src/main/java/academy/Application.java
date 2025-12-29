@@ -6,8 +6,9 @@ import academy.configservice.ConfigLoader;
 import academy.dto.Image;
 import academy.dto.configs.AppConfig;
 import academy.fractalgenerator.FractalGeneratorService;
-import academy.fractalgenerator.utils.ProbabilityNormalizer;
+import academy.fractalgenerator.utils.ConfigPreprocessor;
 import academy.saver.LocalSaver;
+import academy.saver.Saver;
 import picocli.CommandLine;
 import picocli.CommandLine.Command;
 import picocli.CommandLine.Mixin;
@@ -27,12 +28,13 @@ public class Application implements Runnable {
         ConfigLoadService loadService = new ConfigLoadService(arguments, new ConfigLoader());
         AppConfig config = loadService.load();
 
-        ProbabilityNormalizer.normalizationProbabilities(config.nonLinearFunctions());
+        ConfigPreprocessor preprocessor = new ConfigPreprocessor(config);
+        preprocessor.normalizationProbabilities();
 
         FractalGeneratorService generator = new FractalGeneratorService(config);
         Image picture = generator.generate();
 
-        LocalSaver saver = new LocalSaver(config);
+        Saver saver = new LocalSaver(config);
         saver.save(picture);
     }
 }

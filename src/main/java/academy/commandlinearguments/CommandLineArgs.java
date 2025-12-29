@@ -6,16 +6,8 @@ public class CommandLineArgs {
     @ArgGroup(exclusive = true, multiplicity = "0..1")
     ConfigGroup group;
 
-    public boolean configIsPresent() {
-        return group.config != null;
-    }
-
-    public boolean areParametersPassed() {
+    public boolean areArgumentsPassed() {
         return group != null;
-    }
-
-    public boolean configPathIsPresent() {
-        return group.configPath != null && !group.configPath.isBlank();
     }
 
     public ConfigArguments getConfig() {

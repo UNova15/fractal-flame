@@ -1,33 +1,31 @@
 package academy.validators;
 
-import academy.argumentsparsers.AffineFunctionParser;
-import academy.argumentsparsers.NonLinearFunctionParser;
-import academy.commandlinearguments.ConfigArguments;
+import java.io.IOException;
+import java.nio.file.FileAlreadyExistsException;
+import java.nio.file.Files;
 import java.nio.file.Path;
+import academy.dto.configs.AppConfig;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ArgumentsValidator {
     private static final Logger LOGGER = LoggerFactory.getLogger(ArgumentsValidator.class);
 
-    private static final NonLinearFunctionParser nonLinearParser = new NonLinearFunctionParser();
-    private static final AffineFunctionParser affineParser = new AffineFunctionParser();
     private static final int MIN_COUNT_ITERATIONS = 100;
     private static final int MIN_WIDTH = 120;
     private static final int MIN_HEIGHT = 120;
 
-    public static boolean isValidArguments(ConfigArguments config) {
+    public static boolean isValidArguments(AppConfig config) {
         if (config == null) {
             return false;
         }
 
-        return isValidFunctions(config.getFunctions())
-                && isValidAffineParams(config.getAffineParams())
-                && isValidCountOfThreads(config.getCountOfThreads())
-                && isValidHeight(config.getHeight())
-                && isValidWidth(config.getWidth())
-                && isValidOutputPath(config.getOutputPath())
-                && isValidIterationCount(config.getIterationCount());
+        return isValidCountOfThreads(config.countOfThreads())
+            && isValidHeight(config.height())
+            && isValidWidth(config.width())
+            && isValidOutputPath(config.outputPath())
+            && isValidIterationCount(config.iterationsCount())
+            && isValidSymmetryLevel(config.symmetryLevel());
     }
 
     public static boolean isValidConfigPath(String configPath) {
@@ -50,32 +48,16 @@ public class ArgumentsValidator {
         return true;
     }
 
-    private static boolean isValidFunctions(String functions) {
+    private static boolean isValidOutputPath(Path path) {
         try {
-            nonLinearParser.parseFunction(functions);
+            Files.createFile(path);
+            Files.delete(path);
             return true;
-        } catch (IllegalArgumentException exception) {
-            LOGGER.error("Ошибка чтения нелинейной функции {}", functions);
-            return false;
-        }
-    }
-
-    private static boolean isValidAffineParams(String affineParams) {
-        try {
-            affineParser.parseFunction(affineParams);
-            return true;
-        } catch (IllegalArgumentException exception) {
-            LOGGER.error("Ошибка чтения параметров аффинной функции {}", affineParams);
-            return false;
-        }
-    }
-
-    private static boolean isValidOutputPath(String outputPath) {
-        try {
-            Path.of(outputPath);
-            return true;
-        } catch (IllegalArgumentException exception) {
-            LOGGER.error("Ошибка чтения пути конечного файла {}", outputPath);
+        } catch (FileAlreadyExistsException exception) {
+            LOGGER.warn("Файл по данному пути уже существует {}", path);
+            return Files.isWritable(path) && !Files.isDirectory(path);
+        } catch (IOException exception) {
+            LOGGER.error("Ошибка чтения пути файла {}", path);
             return false;
         }
     }
@@ -110,5 +92,9 @@ public class ArgumentsValidator {
             return false;
         }
         return true;
+    }
+
+    private static boolean isValidSymmetryLevel(int symmetryLevel) {
+        return symmetryLevel >= 0;
     }
 }

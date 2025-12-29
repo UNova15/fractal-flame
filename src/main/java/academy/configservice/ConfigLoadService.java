@@ -22,21 +22,21 @@ public class ConfigLoadService {
     public AppConfig load() {
         AppConfig config;
 
-        if (!arguments.areParametersPassed()) {
+        if (!arguments.areArgumentsPassed()) {
             LOGGER.info("Аргументы командной строки не обнаружены, чтения стандартной конфигурации");
-            return loader.readJsonConfig(DEFAULT_PATH);
+            config = loader.readJsonConfig(DEFAULT_PATH);
         }
 
-        if (!isValidArguments(arguments.getConfig()) && !isValidConfigPath(arguments.getConfigPath())) {
-            throw new IllegalArgumentException("Некорректные  аргументы командной строки");
-        }
-
-        if (arguments.configIsPresent()) {
-            LOGGER.info("Чтение параметров из командной строки");
-            config = loader.readCliConfig(arguments.getConfig());
-        } else {
+        if (isValidConfigPath(arguments.getConfigPath())) {
             LOGGER.info("Чтение параметров JSON файла");
             config = loader.readJsonConfig(arguments.getConfigPath());
+        }else{
+            LOGGER.info("Чтение параметров из командной строки");
+            config = loader.readCliConfig(arguments.getConfig());
+        }
+
+        if(!isValidArguments(config)){
+            throw new IllegalArgumentException("Некорректные параметры для генерации");
         }
 
         LOGGER.info("конфиг загружен успешно {}", config);
