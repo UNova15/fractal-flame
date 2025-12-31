@@ -23,13 +23,13 @@ public class LocalSaver implements Saver {
         int width = picture.getPixels().length;
         int height = picture.getPixels()[0].length;
 
-        BufferedImage image = postProcessImage(width,height,picture);
+        BufferedImage image = postProcessImage(width, height, picture);
         saveImage(image);
     }
 
-    //можно вынести в отдельный класс т.к нарушает srp но мне кажется что это будет оверинженирингом
-    //и логически это сильно связано
-    private BufferedImage postProcessImage(int width, int height, Image picture){
+    // можно вынести в отдельный класс т.к нарушает srp но мне кажется что это будет оверинженирингом
+    // и логически это сильно связано
+    private BufferedImage postProcessImage(int width, int height, Image picture) {
         BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
 
         for (int x = 0; x < width; x++) {
@@ -46,7 +46,7 @@ public class LocalSaver implements Saver {
         return image;
     }
 
-    private void saveImage(BufferedImage image){
+    private void saveImage(BufferedImage image) {
         try {
             ImageIO.write(image, "PNG", path.toFile());
             LOGGER.info("Изображение успешно сохранено");

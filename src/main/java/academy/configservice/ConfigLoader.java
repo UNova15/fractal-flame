@@ -1,10 +1,10 @@
 package academy.configservice;
 
-import academy.configservice.parsers.cliconfig.AffineFunctionParser;
-import academy.configservice.parsers.cliconfig.NonLinearFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
+import academy.configservice.parsers.cliconfig.AffineFunctionParser;
 import academy.configservice.parsers.cliconfig.CliConfigParser;
 import academy.configservice.parsers.cliconfig.NonLinearFunctionCreator;
+import academy.configservice.parsers.cliconfig.NonLinearFunctionParser;
 import academy.configservice.parsers.jsonconfig.JsonConfigParser;
 import academy.configservice.parsers.jsonconfig.JsonConfigToAppConfigParser;
 import academy.configservice.parsers.jsonconfig.JsonReader;

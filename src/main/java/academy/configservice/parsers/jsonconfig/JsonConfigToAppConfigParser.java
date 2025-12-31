@@ -18,26 +18,25 @@ public class JsonConfigToAppConfigParser {
         Path outputPath = Path.of(jsonConfig.getOutputPath());
 
         List<AbstractFunction> nonLinear = jsonConfig.getFunctions().stream()
-            .map(this::parseNonLinearJsonFunctionToNonLinear)
-            .toList();
+                .map(this::parseNonLinearJsonFunctionToNonLinear)
+                .toList();
 
         List<AffineFunction> affine = jsonConfig.getAffineParams().stream()
-            .map(this::parseAffineJsonFunctionToAffine)
-            .toList();
+                .map(this::parseAffineJsonFunctionToAffine)
+                .toList();
 
         return new AppConfig(
-            jsonConfig.getHeight(),
-            jsonConfig.getWidth(),
-            jsonConfig.getSeed(),
-            jsonConfig.getIterationCount(),
-            jsonConfig.getThreads(),
-            outputPath,
-            affine,
-            nonLinear,
-            jsonConfig.isGammaCorrectionEnabled(),
-            jsonConfig.getValueOfGamma(),
-            jsonConfig.getSymmetryLevel()
-        );
+                jsonConfig.getHeight(),
+                jsonConfig.getWidth(),
+                jsonConfig.getSeed(),
+                jsonConfig.getIterationCount(),
+                jsonConfig.getThreads(),
+                outputPath,
+                affine,
+                nonLinear,
+                jsonConfig.isGammaCorrectionEnabled(),
+                jsonConfig.getValueOfGamma(),
+                jsonConfig.getSymmetryLevel());
     }
 
     private AbstractFunction parseNonLinearJsonFunctionToNonLinear(NonLinearJsonFunction jsonFunction) {
@@ -48,18 +47,18 @@ public class JsonConfigToAppConfigParser {
 
     private AffineFunction parseAffineJsonFunctionToAffine(AffineFunctionJson jsonAffine) {
         Map<String, Double> params = Map.of(
-            "a",
-            jsonAffine.getA(),
-            "b",
-            jsonAffine.getB(),
-            "c",
-            jsonAffine.getC(),
-            "d",
-            jsonAffine.getD(),
-            "e",
-            jsonAffine.getE(),
-            "f",
-            jsonAffine.getF());
+                "a",
+                jsonAffine.getA(),
+                "b",
+                jsonAffine.getB(),
+                "c",
+                jsonAffine.getC(),
+                "d",
+                jsonAffine.getD(),
+                "e",
+                jsonAffine.getE(),
+                "f",
+                jsonAffine.getF());
         double color = FunctionUtils.generateColorWithParams(params);
         return new AffineFunction(params, color);
     }

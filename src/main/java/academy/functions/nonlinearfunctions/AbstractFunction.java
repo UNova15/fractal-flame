@@ -7,6 +7,7 @@ public abstract class AbstractFunction implements NonLinearFunction {
     private final double weight;
 
     private double probability;
+
     public AbstractFunction(double weight) {
         this.weight = weight;
     }
@@ -42,15 +43,10 @@ public abstract class AbstractFunction implements NonLinearFunction {
 
         AbstractFunction function = (AbstractFunction) o;
         return weight == function.weight && probability == function.probability;
-
     }
 
     @Override
     public String toString() {
-        return "AbstractFunction{" +
-            "weight=" + weight +
-            ", probability=" + probability +
-            '}';
+        return "AbstractFunction{" + "weight=" + weight + ", probability=" + probability + '}';
     }
-
 }

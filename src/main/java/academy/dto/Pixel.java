@@ -23,7 +23,7 @@ public class Pixel {
         transparency.incrementAndGet();
     }
 
-    public void setTransparency(int transparency){
+    public void setTransparency(int transparency) {
         this.transparency.set(transparency);
     }
 
@@ -76,7 +76,10 @@ public class Pixel {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Pixel pixel = (Pixel) o;
-        return x == pixel.x && y == pixel.y && Objects.equals(color, pixel.color) && Objects.equals(transparency, pixel.transparency);
+        return x == pixel.x
+                && y == pixel.y
+                && Objects.equals(color, pixel.color)
+                && Objects.equals(transparency, pixel.transparency);
     }
 
     @Override

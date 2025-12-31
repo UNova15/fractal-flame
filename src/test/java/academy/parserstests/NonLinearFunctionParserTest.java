@@ -4,8 +4,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import academy.configservice.parsers.cliconfig.NonLinearFunctionParser;
 import academy.dto.NonLinearFunctionTypes;
-import org.junit.jupiter.api.Test;
 import java.util.Map;
+import org.junit.jupiter.api.Test;
 
 public class NonLinearFunctionParserTest {
 
@@ -23,8 +23,13 @@ public class NonLinearFunctionParserTest {
     @Test
     void parseFunction_giveValidNonLinearFunctions_returnMapOfFunctionTypesAndWeights() {
         String function = "swirl:1.0,popcorn:2.0,linear:0.55";
-        Map<NonLinearFunctionTypes, Double> expected = Map.of(NonLinearFunctionTypes.SWIRL, 1.0,
-            NonLinearFunctionTypes.POPCORN, 2.0, NonLinearFunctionTypes.LINEAR, 0.55);
+        Map<NonLinearFunctionTypes, Double> expected = Map.of(
+                NonLinearFunctionTypes.SWIRL,
+                1.0,
+                NonLinearFunctionTypes.POPCORN,
+                2.0,
+                NonLinearFunctionTypes.LINEAR,
+                0.55);
 
         NonLinearFunctionParser parser = new NonLinearFunctionParser();
         Map<NonLinearFunctionTypes, Double> actual = parser.parseFunction(function);

@@ -13,9 +13,9 @@ public class ColorHandlerTest {
     void handle_givePixel_returnNormalizationImage() {
         Image image = new Image(1, 1);
         Pixel pixel = image.getPixel(0, 0);
-        pixel.addColor(new int[]{255, 255, 255});
-        pixel.addColor(new int[]{255, 255, 255});
-        pixel.addColor(new int[]{255, 255, 255});
+        pixel.addColor(new int[] {255, 255, 255});
+        pixel.addColor(new int[] {255, 255, 255});
+        pixel.addColor(new int[] {255, 255, 255});
 
         ColorHandler handler = new ColorHandler(0);
         handler.handle(image);
@@ -46,18 +46,16 @@ public class ColorHandlerTest {
         Image image1 = new Image(20, 20);
         Image image2 = new Image(20, 20);
 
-
         ColorHandler handler1 = new ColorHandler(1.0);
         handler1.handle(image1);
 
         ColorHandler handler2 = new ColorHandler(2.0);
         handler2.handle(image1);
 
-
-        for (int i = 0;i<image1.getPixels().length;i++) {
-            for(int j=0;j<image1.getPixels()[0].length;j++){
-                Pixel pixel1 = image1.getPixel(i,j);
-                Pixel pixel2 = image2.getPixel(i,j);
+        for (int i = 0; i < image1.getPixels().length; i++) {
+            for (int j = 0; j < image1.getPixels()[0].length; j++) {
+                Pixel pixel1 = image1.getPixel(i, j);
+                Pixel pixel2 = image2.getPixel(i, j);
 
                 assertNotEquals(pixel2, pixel1);
             }

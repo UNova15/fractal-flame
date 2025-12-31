@@ -5,10 +5,10 @@ import academy.configservice.parsers.ConfigParser;
 import academy.dto.configs.AppConfig;
 import academy.functions.AffineFunction;
 import academy.functions.nonlinearfunctions.AbstractFunction;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import java.nio.file.Path;
 import java.util.List;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class CliConfigParser implements ConfigParser {
     private static final Logger LOGGER = LoggerFactory.getLogger(CliConfigParser.class);
@@ -18,7 +18,7 @@ public class CliConfigParser implements ConfigParser {
     private final NonLinearFunctionCreator nonLinearCreator;
 
     public CliConfigParser(
-        ConfigArguments arguments, AffineFunctionParser affineParser, NonLinearFunctionCreator nonLinearCreator) {
+            ConfigArguments arguments, AffineFunctionParser affineParser, NonLinearFunctionCreator nonLinearCreator) {
         this.arguments = arguments;
         this.affineParser = affineParser;
         this.nonLinearCreator = nonLinearCreator;
@@ -40,16 +40,16 @@ public class CliConfigParser implements ConfigParser {
         }
 
         return new AppConfig(
-            arguments.getHeight(),
-            arguments.getWidth(),
-            arguments.getSeed(),
-            arguments.getIterationCount(),
-            arguments.getCountOfThreads(),
-            path,
-            affineFunctions,
-            nonLinearFunctions,
-            arguments.isGammaCorrectionEnabled(),
-            arguments.getValueOfGamma(),
-            arguments.getSymmetryLevel());
+                arguments.getHeight(),
+                arguments.getWidth(),
+                arguments.getSeed(),
+                arguments.getIterationCount(),
+                arguments.getCountOfThreads(),
+                path,
+                affineFunctions,
+                nonLinearFunctions,
+                arguments.isGammaCorrectionEnabled(),
+                arguments.getValueOfGamma(),
+                arguments.getSymmetryLevel());
     }
 }

@@ -15,23 +15,48 @@ import java.util.List;
 import java.util.Map;
 
 public class TestsUtil {
-    public static AppConfig createAppConfig(int width, int height, long seed, int iterationsCount, int countOfThreads,
-                                            Path outputPath, boolean isGammaCorrectionEnabled, double valueOfGamma,
-                                            int symmetryLevel, List<Map<String, Double>> affineFunctions,
-                                            Map<String, Double> nonLinearFunctions) {
+    public static AppConfig createAppConfig(
+            int width,
+            int height,
+            long seed,
+            int iterationsCount,
+            int countOfThreads,
+            Path outputPath,
+            boolean isGammaCorrectionEnabled,
+            double valueOfGamma,
+            int symmetryLevel,
+            List<Map<String, Double>> affineFunctions,
+            Map<String, Double> nonLinearFunctions) {
 
         List<AffineFunction> affine = createAffineFunctions(affineFunctions);
         List<AbstractFunction> nonLinear = createNonLinearFunction(nonLinearFunctions);
 
-        return new AppConfig(height, width, seed, iterationsCount, countOfThreads, outputPath,
-            affine, nonLinear, isGammaCorrectionEnabled, valueOfGamma, symmetryLevel);
+        return new AppConfig(
+                height,
+                width,
+                seed,
+                iterationsCount,
+                countOfThreads,
+                outputPath,
+                affine,
+                nonLinear,
+                isGammaCorrectionEnabled,
+                valueOfGamma,
+                symmetryLevel);
     }
 
-    public static JsonConfig createTestJsonConfig(List<Map<String, Double>> affineFunctions,
-                                                  Map<String, Double> functions,
-                                                  int iterationsCount, long seed, int width, int height,
-                                                  int countOfThreads, String outputPath, int symmetryLevel,
-                                                  boolean isGammaCorrectionEnabled, double valueOfGamma) {
+    public static JsonConfig createTestJsonConfig(
+            List<Map<String, Double>> affineFunctions,
+            Map<String, Double> functions,
+            int iterationsCount,
+            long seed,
+            int width,
+            int height,
+            int countOfThreads,
+            String outputPath,
+            int symmetryLevel,
+            boolean isGammaCorrectionEnabled,
+            double valueOfGamma) {
         JsonConfig jsonConfig = new JsonConfig();
         List<NonLinearJsonFunction> jsonNonLinearFunctions = createJsonNonLinearFunction(functions);
         List<AffineFunctionJson> jsonAffineFunctions = createJsonAffineFunction(affineFunctions);
@@ -69,7 +94,8 @@ public class TestsUtil {
         for (Map.Entry<String, Double> function : nonLinearFunctions.entrySet()) {
             String name = function.getKey();
             double weight = function.getValue();
-            AbstractFunction nonLinear = NonLinearFunctionTypes.valueOf(name.toUpperCase()).create(weight);
+            AbstractFunction nonLinear =
+                    NonLinearFunctionTypes.valueOf(name.toUpperCase()).create(weight);
             parsedNonLinearFunctions.add(nonLinear);
         }
         return parsedNonLinearFunctions;

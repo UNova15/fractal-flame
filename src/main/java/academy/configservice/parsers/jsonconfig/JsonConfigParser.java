@@ -14,7 +14,7 @@ public class JsonConfigParser implements ConfigParser {
     private String jsonConfig;
     private JsonConfigToAppConfigParser parser;
 
-    public JsonConfigParser(String jsonConfig,JsonConfigToAppConfigParser parser) {
+    public JsonConfigParser(String jsonConfig, JsonConfigToAppConfigParser parser) {
         this.jsonConfig = jsonConfig;
         this.parser = parser;
     }

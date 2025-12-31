@@ -6,10 +6,10 @@ import academy.TestsUtil;
 import academy.configservice.parsers.cliconfig.NonLinearFunctionCreator;
 import academy.configservice.parsers.cliconfig.NonLinearFunctionParser;
 import academy.functions.nonlinearfunctions.AbstractFunction;
-import org.junit.jupiter.api.Test;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.Test;
 
 public class NonLinearFunctionCreatorTests {
 
@@ -17,9 +17,8 @@ public class NonLinearFunctionCreatorTests {
     void createNonLinearFunctionList_giveValidFunctions_returnListOfNonLinearFunctions() {
         String functions = "sinusoidal:1.0,spherical:2.0";
         List<AbstractFunction> expected = TestsUtil.createNonLinearFunction(Map.of(
-            "sinusoidal", 1.0,
-            "spherical", 2.0
-        ));
+                "sinusoidal", 1.0,
+                "spherical", 2.0));
 
         NonLinearFunctionCreator creator = new NonLinearFunctionCreator(new NonLinearFunctionParser());
         List<AbstractFunction> actual = creator.createNonLinearFunctionList(functions);

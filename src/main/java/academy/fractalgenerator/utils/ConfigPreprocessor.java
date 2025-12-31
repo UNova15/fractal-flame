@@ -13,8 +13,8 @@ public class ConfigPreprocessor {
 
     public void normalizationProbabilities() {
         double sumProbabilities = nonLinearFunctions.stream()
-            .mapToDouble(AbstractFunction::getWeight)
-            .sum();
+                .mapToDouble(AbstractFunction::getWeight)
+                .sum();
 
         for (AbstractFunction function : nonLinearFunctions) {
             double probability = function.getWeight() / sumProbabilities;

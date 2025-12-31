@@ -1,12 +1,12 @@
 package academy.validators;
 
+import academy.dto.configs.AppConfig;
+import academy.functions.nonlinearfunctions.AbstractFunction;
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import academy.dto.configs.AppConfig;
-import academy.functions.nonlinearfunctions.AbstractFunction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -23,12 +23,12 @@ public class ArgumentsValidator {
         }
 
         return isValidCountOfThreads(config.countOfThreads())
-            && isValidHeight(config.height())
-            && isValidWidth(config.width())
-            && isValidOutputPath(config.outputPath())
-            && isValidIterationCount(config.iterationsCount())
-            && isValidSymmetryLevel(config.symmetryLevel())
-            && isValidNonLinearFunctions(config.nonLinearFunctions());
+                && isValidHeight(config.height())
+                && isValidWidth(config.width())
+                && isValidOutputPath(config.outputPath())
+                && isValidIterationCount(config.iterationsCount())
+                && isValidSymmetryLevel(config.symmetryLevel())
+                && isValidNonLinearFunctions(config.nonLinearFunctions());
     }
 
     public static boolean isValidConfigPath(String configPath) {
@@ -51,13 +51,13 @@ public class ArgumentsValidator {
     }
 
     private static boolean isValidNonLinearFunctions(List<AbstractFunction> functions) {
-        boolean isNonZeroSumWeights = functions.stream()
-            .mapToDouble(AbstractFunction::getWeight)
-            .sum() != 0;
+        boolean isNonZeroSumWeights =
+                functions.stream().mapToDouble(AbstractFunction::getWeight).sum() != 0;
         boolean isNonNegativeWeights = functions.stream()
-            .mapToDouble(AbstractFunction::getWeight)
-            .filter(number -> number < 0)
-            .count() == 0;
+                        .mapToDouble(AbstractFunction::getWeight)
+                        .filter(number -> number < 0)
+                        .count()
+                == 0;
 
         if (!isNonZeroSumWeights) {
             LOGGER.error("Сумма весов функций не может равняться нулю {}", functions);

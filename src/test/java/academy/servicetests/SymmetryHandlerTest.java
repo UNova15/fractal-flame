@@ -3,9 +3,9 @@ package academy.servicetests;
 import static org.junit.jupiter.api.Assertions.*;
 
 import academy.fractalgenerator.utils.SymmetryHandler;
-import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.List;
+import org.junit.jupiter.api.Test;
 
 public class SymmetryHandlerTest {
 
@@ -21,8 +21,8 @@ public class SymmetryHandlerTest {
 
         double[] actual = coordinates.getFirst();
 
-        assertEquals(x,actual[0]);
-        assertEquals(y,actual[1]);
+        assertEquals(x, actual[0]);
+        assertEquals(y, actual[1]);
     }
 
     @Test
@@ -37,8 +37,8 @@ public class SymmetryHandlerTest {
 
         double[] actual = coordinates.getFirst();
 
-        assertEquals(x,actual[0]);
-        assertEquals(y,actual[1]);
+        assertEquals(x, actual[0]);
+        assertEquals(y, actual[1]);
     }
 
     @Test
@@ -56,8 +56,8 @@ public class SymmetryHandlerTest {
 
         double[] actual = coordinates.get(1);
 
-        assertEquals(expectedX,actual[0],0.00001);
-        assertEquals(expectedY,actual[1],0.00001);
+        assertEquals(expectedX, actual[0], 0.00001);
+        assertEquals(expectedY, actual[1], 0.00001);
     }
 
     @Test
@@ -65,21 +65,21 @@ public class SymmetryHandlerTest {
         double x = 2;
         double y = 1;
 
-        List<double[]> expectedPoints = new ArrayList<>(List.of(new double[]{2, 1}, new double[]{-1, 2},
-            new double[]{-2, -1}, new double[]{1, -2}));
+        List<double[]> expectedPoints = new ArrayList<>(
+                List.of(new double[] {2, 1}, new double[] {-1, 2}, new double[] {-2, -1}, new double[] {1, -2}));
 
         SymmetryHandler handler = new SymmetryHandler(4);
         List<double[]> actualPoints = handler.calculateSymmetricalPoints(x, y);
 
         assertEquals(4, actualPoints.size());
 
-        for(int i=0;i<actualPoints.size();i++){
+        for (int i = 0; i < actualPoints.size(); i++) {
             double[] actual = actualPoints.get(i);
             double[] expected = expectedPoints.get(i);
 
-            assertEquals(2,actual.length);
-            for(int j=0;j<actual.length;j++){
-                assertEquals(actual[j],expected[j],0.00001);
+            assertEquals(2, actual.length);
+            for (int j = 0; j < actual.length; j++) {
+                assertEquals(actual[j], expected[j], 0.00001);
             }
         }
     }

@@ -30,12 +30,12 @@ public class ConfigLoadService {
         if (isValidConfigPath(arguments.getConfigPath())) {
             LOGGER.info("Чтение параметров JSON файла");
             config = loader.loadJsonConfig(arguments.getConfigPath());
-        }else{
+        } else {
             LOGGER.info("Чтение параметров из командной строки");
             config = loader.loadCliConfig(arguments.getConfig());
         }
 
-        if(!isValidArguments(config)){
+        if (!isValidArguments(config)) {
             throw new IllegalArgumentException("Некорректные параметры конфига");
         }
 
