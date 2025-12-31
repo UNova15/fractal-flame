@@ -1,6 +1,5 @@
 package academy.configservice.parsers.cliconfig;
 
-import academy.argumentsparsers.AffineFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
 import academy.configservice.parsers.ConfigParser;
 import academy.dto.configs.AppConfig;
@@ -34,8 +33,7 @@ public class CliConfigParser implements ConfigParser {
         try {
             path = Path.of(arguments.getOutputPath());
             affineFunctions = affineParser.parseFunction(arguments.getAffineParams());
-            nonLinearFunctions =
-                nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions());
+            nonLinearFunctions = nonLinearCreator.createNonLinearFunctionList(arguments.getFunctions());
         } catch (IllegalArgumentException exception) {
             LOGGER.error("Ошибка парсинга аргументов командной строки {}", arguments);
             throw exception;

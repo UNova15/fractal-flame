@@ -1,6 +1,5 @@
 package academy.configservice.parsers.cliconfig;
 
-import academy.argumentsparsers.NonLinearFunctionParser;
 import academy.dto.NonLinearFunctionTypes;
 import academy.functions.nonlinearfunctions.AbstractFunction;
 import java.util.ArrayList;

@@ -24,19 +24,19 @@ public class ConfigLoadService {
 
         if (!arguments.areArgumentsPassed()) {
             LOGGER.info("Аргументы командной строки не обнаружены, чтения стандартной конфигурации");
-            config = loader.readJsonConfig(DEFAULT_PATH);
+            config = loader.loadJsonConfig(DEFAULT_PATH);
         }
 
         if (isValidConfigPath(arguments.getConfigPath())) {
             LOGGER.info("Чтение параметров JSON файла");
-            config = loader.readJsonConfig(arguments.getConfigPath());
+            config = loader.loadJsonConfig(arguments.getConfigPath());
         }else{
             LOGGER.info("Чтение параметров из командной строки");
-            config = loader.readCliConfig(arguments.getConfig());
+            config = loader.loadCliConfig(arguments.getConfig());
         }
 
         if(!isValidArguments(config)){
-            throw new IllegalArgumentException("Некорректные параметры для генерации");
+            throw new IllegalArgumentException("Некорректные параметры конфига");
         }
 
         LOGGER.info("конфиг загружен успешно {}", config);

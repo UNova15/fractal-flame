@@ -4,7 +4,9 @@ import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 import academy.dto.configs.AppConfig;
+import academy.functions.nonlinearfunctions.AbstractFunction;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -25,7 +27,8 @@ public class ArgumentsValidator {
             && isValidWidth(config.width())
             && isValidOutputPath(config.outputPath())
             && isValidIterationCount(config.iterationsCount())
-            && isValidSymmetryLevel(config.symmetryLevel());
+            && isValidSymmetryLevel(config.symmetryLevel())
+            && isValidNonLinearFunctions(config.nonLinearFunctions());
     }
 
     public static boolean isValidConfigPath(String configPath) {
@@ -40,12 +43,29 @@ public class ArgumentsValidator {
 
         try {
             Path path = Path.of(configPath);
-            path.toFile();
+            return path.toFile().exists();
         } catch (IllegalArgumentException exception) {
             LOGGER.error("Ошибка чтения пути конфига {}", configPath);
             return false;
         }
-        return true;
+    }
+
+    private static boolean isValidNonLinearFunctions(List<AbstractFunction> functions) {
+        boolean isNonZeroSumWeights = functions.stream()
+            .mapToDouble(AbstractFunction::getWeight)
+            .sum() != 0;
+        boolean isNonNegativeWeights = functions.stream()
+            .mapToDouble(AbstractFunction::getWeight)
+            .filter(number -> number < 0)
+            .count() == 0;
+
+        if (!isNonZeroSumWeights) {
+            LOGGER.error("Сумма весов функций не может равняться нулю {}", functions);
+        }
+        if (!isNonNegativeWeights) {
+            LOGGER.error("Веса функции не могут быть отрицательными {}", functions);
+        }
+        return isNonNegativeWeights && isNonZeroSumWeights;
     }
 
     private static boolean isValidOutputPath(Path path) {
@@ -95,6 +115,10 @@ public class ArgumentsValidator {
     }
 
     private static boolean isValidSymmetryLevel(int symmetryLevel) {
-        return symmetryLevel >= 0;
+        if (symmetryLevel < 0) {
+            LOGGER.error("Ошибка чтения уровня симметрии {}", symmetryLevel);
+            return false;
+        }
+        return true;
     }
 }

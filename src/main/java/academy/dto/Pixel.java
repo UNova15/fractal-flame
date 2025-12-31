@@ -1,5 +1,6 @@
 package academy.dto;
 
+import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 
@@ -20,6 +21,10 @@ public class Pixel {
 
     public void addHits() {
         transparency.incrementAndGet();
+    }
+
+    public void setTransparency(int transparency){
+        this.transparency.set(transparency);
     }
 
     public void setX(int x) {
@@ -65,5 +70,17 @@ public class Pixel {
     @Override
     public String toString() {
         return x + "\t" + y + "\t" + transparency;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Pixel pixel = (Pixel) o;
+        return x == pixel.x && y == pixel.y && Objects.equals(color, pixel.color) && Objects.equals(transparency, pixel.transparency);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(color, transparency, x, y);
     }
 }

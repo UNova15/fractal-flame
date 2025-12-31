@@ -1,4 +1,4 @@
-package academy.argumentsparsers;
+package academy.configservice.parsers.cliconfig;
 
 import academy.functions.AffineFunction;
 import academy.functions.FunctionUtils;

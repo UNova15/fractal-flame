@@ -1,7 +1,7 @@
 package academy.configservice;
 
-import academy.argumentsparsers.AffineFunctionParser;
-import academy.argumentsparsers.NonLinearFunctionParser;
+import academy.configservice.parsers.cliconfig.AffineFunctionParser;
+import academy.configservice.parsers.cliconfig.NonLinearFunctionParser;
 import academy.commandlinearguments.ConfigArguments;
 import academy.configservice.parsers.cliconfig.CliConfigParser;
 import academy.configservice.parsers.cliconfig.NonLinearFunctionCreator;
@@ -12,7 +12,7 @@ import academy.dto.configs.AppConfig;
 
 public class ConfigLoader {
 
-    public AppConfig readJsonConfig(String configPath) {
+    public AppConfig loadJsonConfig(String configPath) {
         JsonReader reader = new JsonReader(configPath);
         String jsonConfig = reader.read();
         JsonConfigParser parser = new JsonConfigParser(jsonConfig, new JsonConfigToAppConfigParser());
@@ -20,7 +20,7 @@ public class ConfigLoader {
         return parser.parse();
     }
 
-    public AppConfig readCliConfig(ConfigArguments arguments) {
+    public AppConfig loadCliConfig(ConfigArguments arguments) {
         NonLinearFunctionParser parser = new NonLinearFunctionParser();
         NonLinearFunctionCreator nonLinearCreator = new NonLinearFunctionCreator(parser);
         AffineFunctionParser affineCreator = new AffineFunctionParser();
